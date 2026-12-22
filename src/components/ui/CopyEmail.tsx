@@ -28,11 +28,18 @@ export function CopyEmail() {
 
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-      <a href={`mailto:${profile.email}`} className="text-lead break-all underline decoration-line underline-offset-8 transition-colors hover:decoration-ember">
+      <a
+        href={`mailto:${profile.email}`}
+        className="text-lead break-all font-medium underline decoration-line underline-offset-8 transition-colors hover:decoration-accent"
+      >
         {profile.email}
       </a>
       <Magnetic>
-        <button type="button" onClick={copy} className="relative h-12 w-44 overflow-clip rounded-full bg-ember font-medium text-ink transition-transform active:scale-95">
+        <button
+          type="button"
+          onClick={copy}
+          className="relative h-12 w-44 overflow-clip rounded-full bg-accent text-sm font-semibold text-accent-fg shadow-sm transition-transform active:scale-95"
+        >
           <AnimatePresence initial={false}>
             <motion.span
               key={status}
@@ -47,7 +54,9 @@ export function CopyEmail() {
           </AnimatePresence>
         </button>
       </Magnetic>
-      <span role="status" className="sr-only">{status === "copied" ? "Email address copied" : ""}</span>
+      <span role="status" className="sr-only">
+        {status === "copied" ? "Email address copied" : ""}
+      </span>
     </div>
   );
 }

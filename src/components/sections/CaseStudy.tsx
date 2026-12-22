@@ -21,9 +21,13 @@ export function CaseStudy() {
           onClose={route.close}
           hidden={{ clipPath: "inset(100% 0% 0% 0%)" }}
           shown={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          className="inset-0 overflow-y-auto overscroll-contain bg-ink"
+          className="inset-0 overflow-y-auto overscroll-contain bg-canvas text-text"
         >
-          <CaseBody key={project.slug} project={project} next={projects[(index + 1) % projects.length]} />
+          <CaseBody
+            key={project.slug}
+            project={project}
+            next={projects[(index + 1) % projects.length]}
+          />
         </Overlay>
       )}
     </AnimatePresence>

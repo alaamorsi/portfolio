@@ -3,8 +3,8 @@
 import { motion, type TargetAndTransition } from "framer-motion";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { lockPage } from "@/lib/scroll";
 import { EXPO_OUT } from "@/lib/motion";
+import { lockPage } from "@/lib/scroll";
 
 type Props = {
   label: string;
@@ -24,7 +24,9 @@ export function Overlay({ label, onClose, hidden, shown, className, returnFocus,
 
   useEffect(() => {
     const previous = returnFocus?.current ?? (document.activeElement as HTMLElement | null);
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") close.current(); };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close.current();
+    };
     lockPage(true);
     panel.current?.focus({ preventScroll: true });
     window.addEventListener("keydown", onKey);
@@ -46,7 +48,7 @@ export function Overlay({ label, onClose, hidden, shown, className, returnFocus,
       initial={hidden}
       animate={shown}
       exit={hidden}
-      transition={{ duration: 0.8, ease: EXPO_OUT }}
+      transition={{ duration: 0.75, ease: EXPO_OUT }}
     >
       {children}
     </motion.div>,

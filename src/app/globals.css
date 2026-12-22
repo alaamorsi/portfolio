@@ -1,20 +1,56 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #09090b;
-  --color-card: #121215;
-  --color-line: #242428;
-  --color-text: #f4f4f5;
-  --color-muted: #a1a1aa;
-  --color-ember: #ff5c00;
+:root,
+html[data-view="client"] {
+  --canvas: #f6f3ec;
+  --surface: #ece6db;
+  --surface-2: #ffffff;
+  --line: #dbd3c5;
+  --text: #161513;
+  --muted: #5a544b;
+  --accent: #d94814;
+  --accent-fg: #ffffff;
+  --live: #15803d;
+  --glass: rgba(246, 243, 236, 0.84);
+  --shadow-card: 0 20px 50px -24px rgba(22, 21, 19, 0.14);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
 
-  --font-display: var(--font-syne), sans-serif;
-  --font-sans: var(--font-inter), sans-serif;
-  --font-mono: var(--font-jetbrains), monospace;
+html[data-view="technical"] {
+  --canvas: #0a0a0d;
+  --surface: #121217;
+  --surface-2: #18181f;
+  --line: #26262f;
+  --text: #f4f2ed;
+  --muted: #9e9ba8;
+  --accent: #ff6422;
+  --accent-fg: #0a0a0d;
+  --live: #22c55e;
+  --glass: rgba(10, 10, 13, 0.82);
+  --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
 
-  --text-kinetic: clamp(2.75rem, 6.5vw, 6.5rem);
-  --text-title: clamp(2rem, 3.6vw, 3.5rem);
-  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-live: var(--live);
+  --color-glass: var(--glass);
+
+  --font-display: var(--font-display), sans-serif;
+  --font-sans: var(--font-sans), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  --text-kinetic: clamp(2.5rem, 5.8vw, 5.5rem);
+  --text-title: clamp(1.875rem, 3.5vw, 3.25rem);
+  --text-lead: clamp(1.0625rem, 1.4vw, 1.3125rem);
   --text-sm: 0.9375rem;
   --text-xs: 0.875rem;
 
@@ -26,28 +62,31 @@
 
 @layer base {
   html {
-    background: var(--color-ink);
-    color-scheme: dark;
+    background: var(--canvas);
     scroll-padding-top: 6rem;
   }
 
   body {
-    background: var(--color-ink);
-    color: var(--color-text);
+    background: var(--canvas);
+    color: var(--text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
 
+  html[data-motion="on"] body {
+    transition: background-color 0.55s var(--ease-expo), color 0.45s var(--ease-expo);
+  }
+
   ::selection {
-    background: var(--color-ember);
-    color: var(--color-ink);
+    background: var(--accent);
+    color: var(--accent-fg);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ember);
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   button {
@@ -55,21 +94,30 @@
   }
 }
 
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 @utility meta {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.02em;
-  color: var(--color-muted);
+  color: var(--muted);
 }
 
 @utility shell {
   width: 100%;
-  max-width: 100rem;
+  max-width: 92rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  padding-inline: clamp(1.25rem, 4vw, 3.75rem);
 }
 
-/* The opening runs in CSS, so it starts with the first paint and not after the scripts. */
+/* The opening runs in CSS so it starts with the first paint before hydration. */
 @utility rise {
   animation: rise 0.8s var(--ease-expo) both;
 }
