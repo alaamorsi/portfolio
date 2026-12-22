@@ -1,0 +1,30 @@
+# Alaa Morsy Fathy: portfolio
+
+The source of [alaamorsi.github.io/portfolio](https://alaamorsi.github.io/portfolio/). Built with Next.js, TypeScript, Tailwind CSS, Framer Motion, GSAP and Lenis, and exported as static files for GitHub Pages.
+
+## Run it
+
+You need Node.js 22 or later.
+
+```bash
+npm install
+npm run dev        # preview at http://localhost:3000
+npm run typecheck
+npm run build      # writes the finished site to out/
+```
+
+## Where things are
+
+| To change | Open |
+| :-- | :-- |
+| Text, projects and links | `src/data` |
+| Screenshots | `public/work` |
+| Showreel | `public/showreel.mp4` and its poster, `showreel.webp` |
+| Colors and type | `src/app/globals.css` |
+| Motion presets | `src/lib/motion.ts` |
+
+## Publish it
+
+GitHub Pages serves the `gh-pages` branch, which holds only finished files. Run `npm run build`, replace everything in that branch with the contents of `out/`, then commit and push.
+
+Keep `public/flutter_service_worker.js`. The first version of this site was a Flutter app that cached itself in browsers, and this file clears that cache for returning visitors.

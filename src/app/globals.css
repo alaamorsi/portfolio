@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #09090b;
+  --color-card: #121215;
+  --color-line: #242428;
+  --color-text: #f4f4f5;
+  --color-muted: #8a8a93;
+  --color-ember: #ff5c00;
+
+  --font-display: var(--font-syne), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+
+  --text-kinetic: clamp(2.75rem, min(15vw, 25svh), 16rem);
+  --text-title: clamp(2.25rem, 6vw, 5.5rem);
+  --text-lead: clamp(1.25rem, 2vw, 1.75rem);
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Set by the Motion switch or the system setting. */
+@custom-variant motion-off (html[data-motion="off"] &);
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Repeat visits in the same session skip the preloader before paint. */
+html[data-seen] [data-preloader] {
+  display: none;
+}
+
+/* The custom cursor replaces the pointer only where it carries a label. */
+html[data-cursor="on"] [data-cursor] {
+  cursor: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
