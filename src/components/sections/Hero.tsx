@@ -10,17 +10,17 @@ import { scrollToId } from "@/lib/scroll";
 
 const content = {
   client: {
-    eyebrow: `${profile.city}, ${profile.country} · Mobile App Developer`,
+    eyebrow: `${profile.city}, ${profile.country} · Mobile & Web App Developer`,
     headline: "I build mobile apps your customers love to open.",
-    sub: "From first screen to Google Play and the App Store — fast, reliable iOS and Android apps explained in plain English and backed by live products.",
+    sub: "From first screen to Google Play, the App Store, and the web — fast, reliable apps explained in plain English and backed by live products.",
     primaryCta: { label: "See My Work", target: "work" },
     secondaryCta: { label: "Start a Project", target: "contact" },
     stats: clientStats,
   },
   technical: {
-    eyebrow: `Flutter · Dart · iOS & Android · ${profile.city}`,
-    headline: "Production Flutter engineering. Real\u2011time, offline\u2011first, fast.",
-    sub: "Currently at Maat building Maat Stays. I ship modular BLoC/MVVM architectures, WebSocket chat, Hive offline persistence, and tuned store releases.",
+    eyebrow: `React Native · React · Flutter · TypeScript · ${profile.city}`,
+    headline: "Production mobile & web engineering. Real\u2011time, offline\u2011first, fast.",
+    sub: "Currently at Maat building Maat Stays in an Nx/pnpm monorepo (React 19 + React Native / Expo Router). I also ship modular Flutter apps with BLoC/MVVM, real-time messaging, and fast local storage.",
     primaryCta: { label: "Inspect Work & Code", target: "work" },
     secondaryCta: { label: "GitHub Profile", href: socials[0].href },
     stats: techStats,
@@ -45,7 +45,7 @@ const gateways: {
     id: "technical",
     tag: "02 · Engineering overview",
     title: "For Technical Teams",
-    desc: "Explore Flutter architecture, real-time messaging, offline caching, stack matrix, and open-source code.",
+    desc: "Explore React Native & React monorepo architecture, Flutter BLoC/MVVM systems, stack matrix, and open-source code.",
     meta: "Specs · Stack · GitHub repos",
   },
 ];

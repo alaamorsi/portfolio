@@ -1,6 +1,6 @@
 export type AudienceView = "client" | "technical";
 
-export const techFilters = ["All", "Live", "Real-Time", "Offline", "Firebase"] as const;
+export const techFilters = ["All", "Live", "React Native", "Flutter", "Real-Time", "Offline"] as const;
 export type TechFilter = (typeof techFilters)[number];
 
 export type Shot = {

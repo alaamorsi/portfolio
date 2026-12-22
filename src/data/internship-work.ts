@@ -24,7 +24,7 @@ export const internshipWork: Project[] = [
       highlightMetric: "6 muscle groups + stats",
     },
     technical: {
-      tags: ["Firebase"],
+      tags: ["Flutter"],
       architecture: "Cubit · Firebase Auth/Firestore · REST API",
       summary:
         "Cross-platform workout tracker created during the CodeAlpha internship, pairing external REST exercise data with Firestore-backed user activity persistence.",

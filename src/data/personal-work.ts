@@ -30,7 +30,7 @@ export const personalWork: Project[] = [
       highlightMetric: "Anonymous live chat",
     },
     technical: {
-      tags: ["Real-Time", "Firebase", "Offline"],
+      tags: ["Flutter", "Real-Time", "Offline"],
       architecture: "BLoC · MVVM · Firestore & Local Cache",
       summary:
         "Two-sided Arabic healthcare messaging app implementing separate guest and verified-doctor auth flows, real-time Firestore chat streams, and Hive caching.",
@@ -66,7 +66,7 @@ export const personalWork: Project[] = [
       interactiveBadge: "EN / العربية slider inside",
     },
     technical: {
-      tags: ["Offline"],
+      tags: ["Flutter", "Offline"],
       architecture: "BLoC · Hive Local DB · Responsive RTL/LTR",
       summary:
         "Offline-first inventory and order management suite running from a single Flutter codebase that adapts fluidly from mobile viewports to desktop dashboards with full bi-directional localization.",
@@ -107,7 +107,7 @@ export const personalWork: Project[] = [
       interactiveBadge: "Light / Dark slider inside",
     },
     technical: {
-      tags: ["Firebase"],
+      tags: ["Flutter"],
       architecture: "Cubit · Firebase Suite · Shared Preferences",
       summary:
         "Structured teacher productivity app integrating Firebase Auth, cloud file storage, search-indexed student records, and persistent theme state.",

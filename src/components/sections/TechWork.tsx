@@ -136,7 +136,7 @@ export function TechWork() {
         <div
           role="group"
           aria-label="Filter engineering projects"
-          className="flex flex-wrap gap-1 rounded-full border border-line bg-surface p-1"
+          className="flex shrink-0 flex-wrap gap-1 rounded-2xl border border-line bg-surface p-1 sm:rounded-full"
         >
           {techFilters.map((name) => {
             const active = filter === name;
@@ -149,7 +149,7 @@ export function TechWork() {
                   if (name !== filter) play("tick");
                   setFilter(name);
                 }}
-                className={`relative min-h-9 rounded-full px-4 font-mono text-xs transition-colors ${
+                className={`relative min-h-9 rounded-full px-3.5 font-mono text-xs whitespace-nowrap transition-colors ${
                   active ? "text-accent-fg" : "text-muted hover:text-text"
                 }`}
               >

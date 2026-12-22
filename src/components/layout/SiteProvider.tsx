@@ -16,12 +16,16 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useProjectRoute } from "@/hooks/useProjectRoute";
 import { playTone } from "@/lib/sound";
 
+export type Theme = "light" | "dark";
+
 type Site = {
   /** False when the visitor or their system asked for less motion. */
   motion: boolean;
   toggleMotion: () => void;
   sound: boolean;
   toggleSound: () => void;
+  theme: Theme;
+  toggleTheme: () => void;
   play: typeof playTone;
   view: AudienceView;
   setView: (next: AudienceView, opts?: { scrollTop?: boolean }) => void;
@@ -38,23 +42,35 @@ export function useSite() {
 
 export function SiteProvider({ children }: { children: ReactNode }) {
   const systemReduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
   const [choice, setChoice] = useState<boolean | null>(null);
+  const [themeChoice, setThemeChoice] = useState<Theme | null>(null);
   const [restored, setRestored] = useState(false);
   const [sound, setSound] = useState(false);
   const { view, setView } = useAudienceView();
   const project = useProjectRoute();
   const motion = choice ?? !systemReduced;
+  const theme: Theme = themeChoice ?? (systemDark ? "dark" : "light");
 
   useEffect(() => {
-    const saved = localStorage.getItem("motion");
-    if (!saved) return;
-    setChoice(saved === "on");
-    setRestored(true);
+    const savedMotion = localStorage.getItem("motion");
+    if (savedMotion) {
+      setChoice(savedMotion === "on");
+      setRestored(true);
+    }
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setThemeChoice(savedTheme);
+    }
   }, []);
 
   useEffect(() => {
     document.documentElement.dataset.motion = motion ? "on" : "off";
   }, [motion]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const play = useCallback<typeof playTone>(
     (name) => {
@@ -75,12 +91,19 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         if (!sound) playTone("open");
         setSound(!sound);
       },
+      theme,
+      toggleTheme: () => {
+        const next: Theme = theme === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", next);
+        setThemeChoice(next);
+        play("tick");
+      },
       play,
       view,
       setView,
       project,
     }),
-    [motion, sound, play, view, setView, project],
+    [motion, sound, theme, play, view, setView, project],
   );
 
   return (

@@ -13,7 +13,7 @@ export function ViewBridge() {
     ? "Hiring an engineer or evaluating my technical depth?"
     : "Prefer a plain-English overview focused on product outcomes?";
   const body = isClient
-    ? "Switch to the Technical Section to inspect Flutter architecture, BLoC/MVVM patterns, WebSocket chat design, and open-source repos."
+    ? "Switch to the Technical Section to inspect React Native & React monorepo architecture, Flutter BLoC/MVVM patterns, integrations, and open-source repos."
     : "Switch to the Client Section to see live app results, services offered, and the step-by-step path from idea to App Store launch.";
   const cta = isClient ? "Switch to Technical Section →" : "Switch to Client Section →";
 

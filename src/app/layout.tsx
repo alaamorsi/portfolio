@@ -21,9 +21,9 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-const title = "Alaa Morsy Fathy — Mobile App Developer (Flutter · iOS & Android)";
+const title = "Alaa Morsy Fathy — Mobile & Frontend Developer (React Native · React · Flutter)";
 const description =
-  "Mobile app developer in Cairo shipping iOS and Android apps from idea to App Store & Google Play. Explore client outcomes or inspect Flutter architecture and code.";
+  "Mobile & frontend developer in Cairo shipping iOS, Android, and web apps with React Native, React, TypeScript, and Flutter — including Maat Stays and LinqUp.";
 const url = "https://alaamorsi.github.io/portfolio/";
 
 export const metadata: Metadata = {
@@ -48,8 +48,8 @@ export const viewport: Viewport = {
   ],
 };
 
-/** Applies the saved or system motion setting and active audience lens before first paint. */
-const applyPrePaint = `let m,v;try{m=localStorage.getItem("motion")}catch{}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on");try{v=new URLSearchParams(location.search).get("view")}catch{}document.documentElement.dataset.view=v==="technical"?"technical":"client"`;
+/** Applies saved/system motion, theme, and active audience lens before first paint. */
+const applyPrePaint = `let m,v,t;try{m=localStorage.getItem("motion");t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{v=new URLSearchParams(location.search).get("view")}catch{}document.documentElement.dataset.view=v==="technical"?"technical":"client"`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

@@ -23,7 +23,7 @@ export function Contact() {
         <p className="mt-5 max-w-xl text-lead leading-relaxed text-muted">
           {isClient
             ? "Tell me your idea in a few lines — no technical document needed. I’ll reply with clear next steps."
-            : "Open to Flutter product engineering, architecture reviews, and mobile delivery roles."}
+            : "Open to React Native, React, and Flutter engineering, architecture reviews, and mobile/web delivery roles."}
         </p>
         <div className="mt-8 md:mt-10">
           <CopyEmail />

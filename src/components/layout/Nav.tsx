@@ -23,15 +23,81 @@ function Toggle({ label, on, onClick }: { label: string; on: boolean; onClick: (
       <span className="hidden sm:inline">{label}</span>
       <span className="sr-only sm:hidden">{label}</span>
       {label === "Sound" ? (
-        <svg viewBox="0 0 16 16" aria-hidden className="size-3.5 sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden
+          className="size-3.5 sm:hidden"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <path d="M2.5 6.2h2.2l3-2.5v8.6l-3-2.5H2.5z" />
-          {on ? <path d="M10.5 5.3a3.6 3.6 0 0 1 0 5.4" /> : <path d="M10.5 6.5l3 3m0-3l-3 3" />}
+          {on ? (
+            <path d="M10.5 5.3a3.6 3.6 0 0 1 0 5.4" />
+          ) : (
+            <path d="M10.5 6.5l3 3m0-3l-3 3" />
+          )}
         </svg>
       ) : (
-        <svg viewBox="0 0 16 16" aria-hidden className="size-3.5 sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden
+          className="size-3.5 sm:hidden"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <path d="M2.5 11.5c2.2-5 4-7 5.5-4s3.3 1 5.5-4" />
         </svg>
       )}
+    </button>
+  );
+}
+
+function ThemeToggle({ theme, onToggle }: { theme: "light" | "dark"; onToggle: () => void }) {
+  const isDark = theme === "dark";
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={isDark}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className="meta flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs text-text transition-colors hover:text-accent"
+    >
+      {isDark ? (
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden
+          className="size-3.5 text-accent"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="8" cy="8" r="3" />
+          <path d="M8 1.75v1.5M8 12.75v1.5M3.58 3.58l1.06 1.06M11.36 11.36l1.06 1.06M1.75 8h1.5M12.75 8h1.5M3.58 12.42l1.06-1.06M11.36 4.64l1.06-1.06" />
+        </svg>
+      ) : (
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden
+          className="size-3.5 text-accent"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M13.2 9.6A5.5 5.5 0 0 1 6.4 2.8a5.5 5.5 0 1 0 6.8 6.8Z" />
+        </svg>
+      )}
+      <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
     </button>
   );
 }
@@ -116,6 +182,8 @@ export function Nav() {
               ))}
             </nav>
             <div className="flex items-center rounded-full border border-line bg-surface-2/80 px-1 py-0.5">
+              <ThemeToggle theme={site.theme} onToggle={site.toggleTheme} />
+              <span aria-hidden className="mx-0.5 h-4 w-px bg-line" />
               <Toggle label="Sound" on={site.sound} onClick={site.toggleSound} />
               <Toggle label="Motion" on={site.motion} onClick={site.toggleMotion} />
             </div>

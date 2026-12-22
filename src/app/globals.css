@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root,
-html[data-view="client"] {
+html[data-theme="light"] {
   --canvas: #f6f3ec;
   --surface: #ece6db;
   --surface-2: #ffffff;
@@ -11,13 +11,13 @@ html[data-view="client"] {
   --accent: #d94814;
   --accent-fg: #ffffff;
   --live: #15803d;
-  --glass: rgba(246, 243, 236, 0.84);
+  --glass: rgba(246, 243, 236, 0.86);
   --shadow-card: 0 20px 50px -24px rgba(22, 21, 19, 0.14);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
-html[data-view="technical"] {
+html[data-theme="dark"] {
   --canvas: #0a0a0d;
   --surface: #121217;
   --surface-2: #18181f;
@@ -27,7 +27,7 @@ html[data-view="technical"] {
   --accent: #ff6422;
   --accent-fg: #0a0a0d;
   --live: #22c55e;
-  --glass: rgba(10, 10, 13, 0.82);
+  --glass: rgba(10, 10, 13, 0.84);
   --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
   color-scheme: dark;
 }
