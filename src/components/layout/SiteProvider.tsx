@@ -4,7 +4,6 @@ import { MotionConfig } from "framer-motion";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useProjectRoute } from "@/hooks/useProjectRoute";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { playTone } from "@/lib/sound";
 
 type Site = {
@@ -14,9 +13,6 @@ type Site = {
   sound: boolean;
   toggleSound: () => void;
   play: typeof playTone;
-  /** True once the preloader has lifted. */
-  ready: boolean;
-  setReady: () => void;
   project: ReturnType<typeof useProjectRoute>;
 };
 
@@ -33,7 +29,6 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [choice, setChoice] = useState<boolean | null>(null);
   const [restored, setRestored] = useState(false);
   const [sound, setSound] = useState(false);
-  const [ready, setReadyState] = useState(false);
   const project = useProjectRoute();
   const motion = choice ?? !systemReduced;
 
@@ -48,9 +43,6 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.motion = motion ? "on" : "off";
   }, [motion]);
 
-  useSmoothScroll(motion);
-
-  const setReady = useCallback(() => setReadyState(true), []);
   const play = useCallback<typeof playTone>((name) => { if (sound) playTone(name); }, [sound]);
 
   const value = useMemo<Site>(
@@ -66,11 +58,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         setSound(!sound);
       },
       play,
-      ready,
-      setReady,
       project,
     }),
-    [motion, sound, play, ready, setReady, project],
+    [motion, sound, play, project],
   );
 
   return (

@@ -5,16 +5,18 @@
   --color-card: #121215;
   --color-line: #242428;
   --color-text: #f4f4f5;
-  --color-muted: #8a8a93;
+  --color-muted: #a1a1aa;
   --color-ember: #ff5c00;
 
   --font-display: var(--font-syne), sans-serif;
   --font-sans: var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains), monospace;
 
-  --text-kinetic: clamp(2.75rem, min(15vw, 25svh), 16rem);
-  --text-title: clamp(2.25rem, 6vw, 5.5rem);
-  --text-lead: clamp(1.25rem, 2vw, 1.75rem);
+  --text-kinetic: clamp(2.75rem, 6.5vw, 6.5rem);
+  --text-title: clamp(2rem, 3.6vw, 3.5rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-sm: 0.9375rem;
+  --text-xs: 0.875rem;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -55,7 +57,7 @@
 
 @utility meta {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.02em;
   color: var(--color-muted);
 }
@@ -67,27 +69,30 @@
   padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
 
-/* Repeat visits in the same session skip the preloader before paint. */
-html[data-seen] [data-preloader] {
-  display: none;
+/* The opening runs in CSS, so it starts with the first paint and not after the scripts. */
+@utility rise {
+  animation: rise 0.8s var(--ease-expo) both;
 }
 
-/* The custom cursor replaces the pointer only where it carries a label. */
-html[data-cursor="on"] [data-cursor] {
-  cursor: none;
+html[data-motion="off"] .rise {
+  animation: none;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
+/* See useReveal. Without scripts there is no data-motion, so everything stays visible. */
+html[data-motion="on"] .reveal {
+  transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+html[data-motion="on"] .reveal:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(1.25rem);
 }
 
-.lenis.lenis-stopped {
-  overflow: clip;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
 }
 
 @keyframes marquee {

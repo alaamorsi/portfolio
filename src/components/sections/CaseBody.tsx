@@ -16,14 +16,14 @@ export function CaseBody({ project, next }: { project: Project; next: Project })
   }, []);
 
   const facts = [["Year", project.year], ["For", project.context], ["Role", project.role], ["Built with", project.stack.join(", ")]];
-  const heading = "font-display text-2xl font-bold md:text-3xl";
+  const heading = "font-display text-xl font-bold md:text-2xl";
 
   return (
     <motion.div ref={top} variants={stagger(0.08, 0.25)} initial="hidden" animate="show" className="shell pb-24">
       <div className="sticky top-0 z-10 flex justify-end pt-4">
         <button type="button" onClick={route.close} className="min-h-11 rounded-full bg-text px-5 text-sm font-medium text-ink">Close</button>
       </div>
-      <motion.h2 variants={fadeUp} className="mt-10 font-display text-title leading-none font-bold tracking-[-0.03em]">{project.title}</motion.h2>
+      <motion.h2 variants={fadeUp} className="mt-10 font-display text-title leading-tight font-bold tracking-[-0.03em]">{project.title}</motion.h2>
       <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-lead text-muted">{project.tagline}</motion.p>
 
       <motion.dl variants={fadeUp} className="mt-12 grid gap-x-8 gap-y-6 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">

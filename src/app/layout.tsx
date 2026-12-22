@@ -22,14 +22,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#09090b" };
 
-const skipSeenPreloader = `try{if(sessionStorage.getItem("seen"))document.documentElement.dataset.seen="1"}catch{}`;
+/** Applies the saved or system motion setting before the first paint. */
+const applyMotion = `let m;try{m=localStorage.getItem("motion")}catch{}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on")`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${syne.variable} ${inter.variable} ${jetbrains.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: skipSeenPreloader }} />
-        <noscript><style>{`[data-preloader]{display:none!important}[style*="opacity:0"],[style*="translateY"]{opacity:1!important;transform:none!important}`}</style></noscript>
+        <script dangerouslySetInnerHTML={{ __html: applyMotion }} />
+        <noscript><style>{`[style*="opacity:0"],[style*="translateY"]{opacity:1!important;transform:none!important}`}</style></noscript>
       </head>
       <body>{children}</body>
     </html>

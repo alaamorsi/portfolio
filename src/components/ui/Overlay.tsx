@@ -42,7 +42,6 @@ export function Overlay({ label, onClose, hidden, shown, className, returnFocus,
       aria-modal="true"
       aria-label={label}
       tabIndex={-1}
-      data-lenis-prevent
       className={`fixed z-[70] outline-none ${className}`}
       initial={hidden}
       animate={shown}

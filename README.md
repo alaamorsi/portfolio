@@ -1,6 +1,6 @@
 # Alaa Morsy Fathy: portfolio
 
-The source of [alaamorsi.github.io/portfolio](https://alaamorsi.github.io/portfolio/). Built with Next.js, TypeScript, Tailwind CSS, Framer Motion, GSAP and Lenis, and exported as static files for GitHub Pages.
+The source of [alaamorsi.github.io/portfolio](https://alaamorsi.github.io/portfolio/). Built with Next.js, TypeScript, Tailwind CSS and Framer Motion, and exported as static files for GitHub Pages.
 
 ## Run it
 
@@ -19,8 +19,9 @@ npm run build      # writes the finished site to out/
 | :-- | :-- |
 | Text, projects and links | `src/data` |
 | Screenshots | `public/work` |
-| Showreel | `public/showreel.mp4` and its poster, `showreel.webp` |
-| Colors and type | `src/app/globals.css` |
+| Photo | `public/portrait.webp` |
+| Showreel | `public/showreel.mp4`, the small silent `showreel-preview.mp4` and the poster, `showreel.webp` |
+| Colors, text sizes and entrances | `src/app/globals.css` |
 | Motion presets | `src/lib/motion.ts` |
 
 ## Publish it

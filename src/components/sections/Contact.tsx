@@ -9,10 +9,10 @@ import { scrollToId } from "@/lib/scroll";
 export function Contact() {
   return (
     <footer id="contact" className="border-t border-line">
-      <div className="shell pt-28 pb-28 md:pt-48 lg:pb-10">
-        <RevealText className="font-display text-kinetic leading-[0.95] font-bold tracking-[-0.04em]">Let’s ship something.</RevealText>
-        <div className="mt-14 md:mt-20"><CopyEmail /></div>
-        <div className="mt-24 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-6 md:mt-40">
+      <div className="shell pt-20 pb-28 md:pt-32 lg:pb-10">
+        <RevealText className="font-display text-kinetic leading-[0.98] font-bold tracking-[-0.04em]">Let’s ship something.</RevealText>
+        <div className="mt-8 md:mt-10"><CopyEmail /></div>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-6 md:mt-24">
           <p className="text-sm text-muted">{profile.name}, {profile.city}</p>
           <div className="flex flex-wrap items-center gap-6">
             {socials.map(({ label, href }) => (

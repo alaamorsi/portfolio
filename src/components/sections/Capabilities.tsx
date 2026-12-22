@@ -22,10 +22,10 @@ export function Capabilities() {
   };
 
   return (
-    <section id="capabilities" className="border-y border-line bg-card py-24 md:py-40">
+    <section id="capabilities" className="border-y border-line bg-card py-20 md:py-28">
       <div className="shell">
-        <RevealText className="max-w-4xl font-display text-title leading-none font-bold tracking-[-0.03em]">What I do, and where I did it</RevealText>
-        <ul className="relative mt-14 md:mt-20 md:min-h-80">
+        <RevealText className="max-w-4xl font-display text-title leading-tight font-bold tracking-[-0.03em]">What I do, and where I did it</RevealText>
+        <ul className="relative mt-10 md:mt-14 md:min-h-72">
           {capabilities.map((item, index) => {
             const open = index === active;
             return (
@@ -37,7 +37,7 @@ export function Capabilities() {
                     aria-controls={`capability-${index}`}
                     onClick={() => select(index)}
                     onFocus={() => select(index)}
-                    className={`w-full py-6 text-left font-display text-2xl font-bold transition-colors md:text-4xl ${open ? "text-text" : "text-muted"}`}
+                    className={`w-full py-5 text-left font-display text-xl font-bold transition-colors md:text-2xl ${open ? "text-text" : "text-muted"}`}
                   >
                     {item.title}
                   </button>
@@ -46,7 +46,7 @@ export function Capabilities() {
                   <AnimatePresence initial={false} mode="popLayout">
                     {open && (
                       <motion.div key="detail" variants={wipe} initial="hidden" animate="show" exit={{ opacity: 0 }} transition={medium} className="pb-8 md:pt-7">
-                        <p className="max-w-prose text-lg leading-relaxed md:text-2xl md:leading-snug">{item.detail}</p>
+                        <p className="max-w-prose text-lg leading-relaxed md:text-xl">{item.detail}</p>
                         <p className="meta mt-4">{item.tools.join(", ")}</p>
                         <Proof proof={item.proof} onOpen={route.open} />
                       </motion.div>
