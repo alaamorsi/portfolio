@@ -16,7 +16,7 @@ export const profile = {
   country: "Egypt",
   timeZone: "Africa/Cairo",
   email: "alaamorsi20022020@gmail.com",
-  cvPath: "/Alaa_Morsy_CV.pdf",
+  cvPath: "/Alaa_Morsy_CV.pdf?v=3",
   bio: "I build cross-platform mobile and web apps with React Native, React, TypeScript, and Flutter — from the first screen to store launch. Right now I’m at Maat in Cairo, working inside an Nx/pnpm monorepo across React 19 micro-frontends and React Native (Expo Router) on Maat Stays.",
   clientBio:
     "I turn app ideas into polished iOS, Android, and web products that feel fast, look trustworthy, and actually make it onto the App Store and Google Play.",
