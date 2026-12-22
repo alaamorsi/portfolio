@@ -41,8 +41,7 @@ export type Project = {
     built: string[];
     stack: string[];
   };
-  media?: Media;
-  interactiveCard?: "linqup-nfc";
+  media: Media;
   frames: Shot[];
   /** Shown under the screens, so nobody mistakes what they are looking at. */
   framesNote: string;

@@ -34,6 +34,17 @@ export function TechAbout() {
             engineers, and QA — from code reviews to production incident fixes. Arabic is my first
             language; I work in English at an intermediate level.
           </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={asset(profile.cvPath)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface-2 px-5 text-sm font-semibold text-text transition-colors hover:border-accent hover:text-accent"
+            >
+              Download latest CV (PDF)
+              <span aria-hidden>↗</span>
+            </a>
+          </div>
         </div>
       </div>
 

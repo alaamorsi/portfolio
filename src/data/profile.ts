@@ -16,6 +16,7 @@ export const profile = {
   country: "Egypt",
   timeZone: "Africa/Cairo",
   email: "alaamorsi20022020@gmail.com",
+  cvPath: "/Alaa_Morsy_CV.pdf",
   bio: "I build cross-platform mobile and web apps with React Native, React, TypeScript, and Flutter — from the first screen to store launch. Right now I’m at Maat in Cairo, working inside an Nx/pnpm monorepo across React 19 micro-frontends and React Native (Expo Router) on Maat Stays.",
   clientBio:
     "I turn app ideas into polished iOS, Android, and web products that feel fast, look trustworthy, and actually make it onto the App Store and Google Play.",
@@ -27,17 +28,17 @@ export const socials = [
 ];
 
 export const clientStats: StatItem[] = [
-  { value: "2 Live Apps", label: "On App Store, Google Play & Web" },
-  { value: "2× Connections", label: "After NFC & QR launch on LinqUp" },
-  { value: "45% Faster", label: "App startup after speed tuning" },
+  { value: "Web · iOS · Android", label: "Live production app on all platforms" },
+  { value: "Stripe & Paymob", label: "Local & international payments integrated" },
+  { value: "Offline-First", label: "Fast apps that keep working without internet" },
   { value: "EN & العربية", label: "Full bilingual right-to-left apps" },
 ];
 
 export const techStats: StatItem[] = [
   { value: "RN · React · Flutter", label: "iOS, Android, Web & Desktop" },
   { value: "Nx + Module Fed.", label: "Monorepo & BLoC / MVVM" },
-  { value: "-45% Load", label: "Startup & rebuild tuning" },
-  { value: "MMKV + Hive", label: "Offline, payments & real-time" },
+  { value: "MMKV + Hive", label: "Fast local-first persistence" },
+  { value: "OpenAPI + Stripe", label: "Typed APIs, payments & live SDKs" },
 ];
 
 export const clientServices: ClientService[] = [
@@ -82,16 +83,16 @@ export const clientServices: ClientService[] = [
   },
   {
     number: "04",
-    title: "Store Publishing & Speed Rescue",
+    title: "Store Publishing & Polish",
     summary:
-      "Already have an app that feels slow, crashes, or isn’t live on Google Play and the App Store yet? I find what’s slowing it down and get it shipped.",
+      "Need to take an app across the finish line to Google Play and the App Store, add dark mode, payments, or maps, and make every screen feel smooth?",
     whatYouGet: [
-      "Noticeably faster launch times and smoother scrolling",
-      "NFC, QR sharing, maps, KYC, and payment integrations",
-      "End-to-end Google Play and Apple App Store release handling",
+      "End-to-end Google Play and Apple App Store release preparation",
+      "Maps, payment gateways, notifications, and smooth light/dark themes",
+      "Clean, maintainable foundations that make future updates easy",
     ],
-    bestFor: "Founders launching v1 or teams fixing a sluggish existing app.",
-    proof: { label: "See LinqUp results (45% faster)", slug: "linqup" },
+    bestFor: "Founders launching v1 or teams polishing an existing app for release.",
+    proof: { label: "See EduManage (Light / Dark)", slug: "edumanage" },
   },
 ];
 
@@ -128,9 +129,9 @@ export const processSteps: ProcessStep[] = [
 
 export const whyChooseMe: WhyPoint[] = [
   {
-    title: "Real apps already in the stores",
+    title: "Real product live across Web, iOS & Android",
     detail:
-      "Both Maat Stays (Web, iOS & Android) and LinqUp (iOS & Android) are live right now — not just concept mockups.",
+      "Maat Stays is live right now on the Web, Google Play, and the Apple App Store — backed by real payments, maps, and production scale.",
   },
   {
     title: "Native Arabic & English experiences",
@@ -170,12 +171,12 @@ export const techCapabilities: TechCapability[] = [
     proof: { label: "Inspect Board System spec", slug: "board-system" },
   },
   {
-    title: "Clean architecture & performance tuning",
+    title: "Clean architecture & store delivery",
     detail:
-      "Modular BLoC/MVVM and shared-store architectures, diagnosing widget rebuild bottlenecks to cut startup latency by 45%, integrating NFC/QR hardware, and managing Google Play & App Store releases.",
-    pipeline: ["DevTools Profile", "Trim Rebuilds", "NFC / QR Bridge", "Store Release"],
-    tools: ["Flutter", "Dart", "BLoC", "Cubit", "MVVM", "SOLID", "NFC", "QR Codes", "Profiling"],
-    proof: { label: "Inspect LinqUp spec", slug: "linqup" },
+      "Decoupled BLoC/Cubit/MVVM layers and shared workspace packages so features evolve cleanly without regressions, backed by automated linting, typechecks, and Google Play & App Store releases.",
+    pipeline: ["Presentation Layer", "BLoC / Shared Store", "Typed Contracts", "Store Release"],
+    tools: ["Flutter", "Dart", "BLoC", "Cubit", "MVVM", "SOLID", "ESLint", "Knip"],
+    proof: { label: "Inspect EduManage spec", slug: "edumanage" },
   },
 ];
 
@@ -198,7 +199,7 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Payments, Maps & Live SDKs",
     subtitle: "Production integrations",
-    items: ["Stripe", "Paymob", "Agora", "Didit KYC", "Google Maps", "NFC", "QR Codes"],
+    items: ["Stripe", "Paymob", "Agora", "Didit KYC", "Google Maps", "Push Notifications"],
   },
   {
     category: "Backend, APIs & Storage",
@@ -257,22 +258,16 @@ export const tools = [
   "Firebase",
   "Google Maps",
   "OpenAPI",
-  "NFC",
   "Git",
 ];
 
 export const timeline = [
   {
-    period: "2025–now",
+    period: "Aug 2025–now",
     what: "Mobile & Frontend Developer",
     where: "Maat, Cairo — Maat Stays (React & React Native monorepo)",
   },
-  {
-    period: "Apr–Jun 2025",
-    what: "Freelance Flutter Developer",
-    where: "LinqUp, live on Google Play & App Store",
-  },
-  { period: "2024", what: "Application Developer Intern", where: "CodeAlpha, remote" },
+  { period: "Nov–Dec 2024", what: "Application Developer Intern", where: "CodeAlpha, remote" },
   {
     period: "2020–24",
     what: "B.Sc. in Computer Science",

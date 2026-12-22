@@ -5,6 +5,7 @@ import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { RevealText } from "@/components/ui/RevealText";
 import { profile, socials } from "@/data/profile";
+import { asset } from "@/lib/asset";
 import { scrollToId } from "@/lib/scroll";
 
 export function Contact() {
@@ -33,6 +34,17 @@ export function Contact() {
             {profile.name} · {profile.city}, {profile.country}
           </p>
           <div className="flex flex-wrap items-center gap-6">
+            <Magnetic>
+              <a
+                href={asset(profile.cvPath)}
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-11 items-center text-sm font-medium text-text transition-colors hover:text-accent"
+              >
+                Download CV
+                <span className="sr-only"> (opens PDF in a new tab)</span>
+              </a>
+            </Magnetic>
             {socials.map(({ label, href }) => (
               <Magnetic key={href}>
                 <a

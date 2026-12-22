@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useSite } from "@/components/layout/SiteProvider";
 import { CompareSlider } from "@/components/ui/CompareSlider";
-import { LinqUpCard } from "@/components/ui/LinqUpCard";
 import { Screen } from "@/components/ui/Stage";
 import type { AudienceView, Project } from "@/data/types";
 import { EXPO_OUT, fadeUp, snappySpring, stagger } from "@/lib/motion";
@@ -212,26 +211,18 @@ export function CaseBody({ project, next }: { project: Project; next: Project })
         ))}
       </motion.div>
 
-      {/* Screens or LinqUp interactive preview */}
+      {/* Screens */}
       <section className="mt-20 md:mt-28">
-        <h3 className={heading}>
-          {project.frames.length > 0 ? "Screens" : "Interactive product preview"}
-        </h3>
-        {project.frames.length > 0 ? (
-          <div className="mt-8 flex flex-wrap justify-center gap-6 md:gap-10">
-            {project.frames.map((shot) => (
-              <Screen
-                key={shot.src}
-                shot={shot}
-                className={shot.shape === "phone" ? "w-full max-w-[17rem]" : "w-full"}
-              />
-            ))}
-          </div>
-        ) : project.interactiveCard === "linqup-nfc" ? (
-          <div className="mt-8 rounded-[24px] border border-line bg-surface">
-            <LinqUpCard />
-          </div>
-        ) : null}
+        <h3 className={heading}>Screens</h3>
+        <div className="mt-8 flex flex-wrap justify-center gap-6 md:gap-10">
+          {project.frames.map((shot) => (
+            <Screen
+              key={shot.src}
+              shot={shot}
+              className={shot.shape === "phone" ? "w-full max-w-[17rem]" : "w-full"}
+            />
+          ))}
+        </div>
         <p className="mx-auto mt-8 max-w-prose text-center text-sm text-muted">
           {project.framesNote}
         </p>

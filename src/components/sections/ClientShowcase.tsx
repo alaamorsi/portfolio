@@ -2,7 +2,6 @@
 
 import { useSite } from "@/components/layout/SiteProvider";
 import { Showreel } from "@/components/sections/Showreel";
-import { LinqUpCard } from "@/components/ui/LinqUpCard";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { Stage } from "@/components/ui/Stage";
@@ -21,23 +20,19 @@ function FeaturedStoreRow({ project, reverse = false }: { project: Project; reve
       <article className="group grid overflow-hidden rounded-[26px] border border-line bg-surface-2 shadow-[var(--shadow-card)] lg:grid-cols-12">
         {/* Visual column */}
         <div
-          data-cursor={project.media ? "VIEW STORY" : undefined}
+          data-cursor="VIEW STORY"
           className={`relative min-h-[22rem] bg-surface sm:min-h-[26rem] lg:col-span-6 lg:min-h-[30rem] ${
             reverse ? "lg:order-2 lg:border-l lg:border-line" : "lg:border-r lg:border-line"
           } max-lg:border-b max-lg:border-line`}
         >
-          {project.media ? (
-            <button
-              type="button"
-              onClick={openCase}
-              aria-label={`Open ${project.title} story`}
-              className="absolute inset-0 block size-full"
-            >
-              <Stage media={project.media} />
-            </button>
-          ) : project.interactiveCard === "linqup-nfc" ? (
-            <LinqUpCard />
-          ) : null}
+          <button
+            type="button"
+            onClick={openCase}
+            aria-label={`Open ${project.title} story`}
+            className="absolute inset-0 block size-full"
+          >
+            <Stage media={project.media} />
+          </button>
         </div>
 
         {/* Copy column */}

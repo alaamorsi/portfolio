@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { useSite } from "@/components/layout/SiteProvider";
-import { LinqUpCard } from "@/components/ui/LinqUpCard";
 import { RevealText } from "@/components/ui/RevealText";
 import { Stage } from "@/components/ui/Stage";
 import { openSourceRepos } from "@/data/profile";
@@ -29,27 +28,23 @@ function TechProjectCard({ project }: { project: Project }) {
         project.featured ? "lg:col-span-2 lg:grid lg:grid-cols-12" : ""
       }`}
     >
-      {/* Visual / Interactive area */}
+      {/* Visual area */}
       <div
-        data-cursor={project.media ? "INSPECT SPEC" : undefined}
+        data-cursor="INSPECT SPEC"
         className={`relative overflow-clip bg-surface ${
           project.featured
-            ? "min-h-[26rem] lg:col-span-6 lg:min-h-[29rem] max-lg:border-b lg:border-r border-line"
+            ? "min-h-[24rem] lg:col-span-6 lg:min-h-[28rem] max-lg:border-b lg:border-r border-line"
             : "h-[clamp(16rem,23vw,20rem)] border-b border-line"
         }`}
       >
-        {project.media ? (
-          <button
-            type="button"
-            onClick={openSpec}
-            aria-label={`Inspect ${project.title} technical spec`}
-            className="absolute inset-0 block size-full"
-          >
-            <Stage media={project.media} />
-          </button>
-        ) : project.interactiveCard === "linqup-nfc" ? (
-          <LinqUpCard compact />
-        ) : null}
+        <button
+          type="button"
+          onClick={openSpec}
+          aria-label={`Inspect ${project.title} technical spec`}
+          className="absolute inset-0 block size-full"
+        >
+          <Stage media={project.media} />
+        </button>
       </div>
 
       {/* Spec column */}
@@ -186,7 +181,7 @@ export function TechWork() {
           <h3 className="font-display text-xl font-bold tracking-[-0.02em] md:text-2xl">
             More open-source &amp; academic work
           </h3>
-          <p className="meta">Commercial repos (Maat Stays, LinqUp) are private</p>
+          <p className="meta">Maat Stays commercial monorepo is private</p>
         </div>
 
         <div className="divide-y divide-line border-b border-line">

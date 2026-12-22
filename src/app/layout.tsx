@@ -23,7 +23,7 @@ const jetbrains = JetBrains_Mono({
 
 const title = "Alaa Morsy Fathy — Mobile & Frontend Developer (React Native · React · Flutter)";
 const description =
-  "Mobile & frontend developer in Cairo shipping iOS, Android, and web apps with React Native, React, TypeScript, and Flutter — including Maat Stays and LinqUp.";
+  "Mobile & frontend developer in Cairo shipping iOS, Android, and web apps with React Native, React, TypeScript, and Flutter — including Maat Stays.";
 const url = "https://alaamorsi.github.io/portfolio/";
 
 export const metadata: Metadata = {
