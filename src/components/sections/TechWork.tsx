@@ -179,7 +179,7 @@ export function TechWork() {
       <div className="mt-16 md:mt-20">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
           <h3 className="font-display text-xl font-bold tracking-[-0.02em] md:text-2xl">
-            More open-source &amp; academic work
+            More open-source work
           </h3>
           <p className="meta">Maat Stays commercial monorepo is private</p>
         </div>

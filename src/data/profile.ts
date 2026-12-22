@@ -228,13 +228,6 @@ export const openSourceRepos: OpenSourceRepo[] = [
     stack: ["Flutter", "BLoC / Cubit", "Dio", "Hive"],
     href: "https://github.com/alaamorsi/CodeAlpha_random_quote_generator_app",
   },
-  {
-    name: "Digitutor",
-    context: "Graduation project · 2024",
-    description: "Team graduation project at Fayoum University, Faculty of Computer Science & AI — graded Excellent.",
-    stack: ["Flutter", "Dart", "Team Project"],
-    note: "Graded Excellent",
-  },
 ];
 
 export const tools = [
@@ -272,10 +265,5 @@ export const timeline = [
     period: "2020–24",
     what: "B.Sc. in Computer Science",
     where: "Faculty of Computer Science & AI, Fayoum University",
-  },
-  {
-    period: "2024",
-    what: "Graduation project, graded Excellent",
-    where: "Digitutor, team project",
   },
 ];
