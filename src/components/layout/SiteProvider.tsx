@@ -26,7 +26,7 @@ type Site = {
   toggleMotion: () => void;
   /** True while background Quran recitation is playing. */
   sound: boolean;
-  /** True when the visitor wants background Quran recitation active (default: true). */
+  /** True when the visitor wants background Quran recitation active (default: false). */
   soundWanted: boolean;
   toggleSound: () => void;
   theme: Theme;

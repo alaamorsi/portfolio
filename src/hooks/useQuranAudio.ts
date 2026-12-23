@@ -7,14 +7,13 @@ export const QURAN_YOUTUBE_ID = "y-NAlOnFC8Q";
 
 export const QURAN_EMBED_URL =
   `https://www.youtube.com/embed/${QURAN_YOUTUBE_ID}` +
-  `?enablejsapi=1&autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&loop=1&playlist=${QURAN_YOUTUBE_ID}`;
+  `?enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&loop=1&playlist=${QURAN_YOUTUBE_ID}`;
 
 interface YTPlayer {
   playVideo: () => void;
   pauseVideo: () => void;
   unMute: () => void;
   mute: () => void;
-  isMuted?: () => boolean;
   setVolume: (volume: number) => void;
   setPlaybackQuality?: (quality: string) => void;
   getPlayerState: () => number;
@@ -89,18 +88,15 @@ function postYT(iframe: HTMLIFrameElement | null, func: string, args: unknown[] 
 }
 
 /**
- * Background Quran recitation audio via an immediately-mounted hidden YouTube iframe.
- * - Starts muted autoplay immediately so the stream pre-buffers at t=0 in all browsers.
- * - Attempts unmuting on ready; if browser autoplay policy blocks sound before interaction,
- *   keeps the muted buffer warm and unmutes instantaneously (0ms wait) on the first gesture.
+ * Hidden background Quran recitation player via YouTube IFrame API.
+ * Defaults to paused; clicking the Audio toggle plays or pauses immediately.
  */
 export function useQuranAudio() {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const playerRef = useRef<YTPlayer | null>(null);
-  const wantedRef = useRef(true);
-  const audibleRef = useRef(false);
+  const wantedRef = useRef(false);
 
-  const [wanted, setWanted] = useState(true);
+  const [wanted, setWanted] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   const playAudible = useCallback(() => {
@@ -136,7 +132,6 @@ export function useQuranAudio() {
   useEffect(() => {
     let cancelled = false;
     let instance: YTPlayer | null = null;
-    let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
 
     loadYouTubeApi()
       .then((YT) => {
@@ -147,57 +142,22 @@ export function useQuranAudio() {
               if (cancelled) return;
               playerRef.current = event.target;
               try {
-                // Request lowest video resolution since only audio is needed.
                 event.target.setPlaybackQuality?.("small");
                 event.target.setVolume(70);
               } catch {
                 // ignore
               }
-
-              if (!wantedRef.current) {
-                event.target.pauseVideo();
-                return;
+              if (wantedRef.current) {
+                playAudible();
               }
-
-              // Try unmuting right away (succeeds when browser permits audible autoplay).
-              try {
-                event.target.unMute();
-                event.target.playVideo();
-              } catch {
-                // ignore
-              }
-
-              // If browser autoplay policy paused the unmuted stream, re-start muted so it stays pre-buffered for 0ms unmute on first tap.
-              fallbackTimer = setTimeout(() => {
-                if (cancelled || !wantedRef.current) return;
-                try {
-                  const st = event.target.getPlayerState();
-                  if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
-                    event.target.mute();
-                    event.target.playVideo();
-                  } else if (!event.target.isMuted?.()) {
-                    audibleRef.current = true;
-                    setPlaying(true);
-                  }
-                } catch {
-                  // ignore
-                }
-              }, 350);
             },
             onStateChange: (event) => {
               if (cancelled) return;
               const s = event.data;
-              if (s === YT.PlayerState.PLAYING) {
-                const isMuted = Boolean(event.target.isMuted?.());
-                if (!isMuted && wantedRef.current) {
-                  audibleRef.current = true;
-                  setPlaying(true);
-                }
-              } else if (s === YT.PlayerState.PAUSED) {
-                if (!wantedRef.current) {
-                  audibleRef.current = false;
-                  setPlaying(false);
-                }
+              if (s === YT.PlayerState.PLAYING || s === YT.PlayerState.BUFFERING) {
+                setPlaying(true);
+              } else if (s === YT.PlayerState.PAUSED || s === YT.PlayerState.CUED || s === YT.PlayerState.UNSTARTED) {
+                setPlaying(false);
               } else if (s === YT.PlayerState.ENDED && wantedRef.current) {
                 event.target.playVideo();
               }
@@ -207,27 +167,9 @@ export function useQuranAudio() {
       })
       .catch(() => undefined);
 
-    // Unmute the already-buffered stream on the first user gesture (including iOS Safari click/touchend).
-    const unlock = (event: Event) => {
-      if (!wantedRef.current || audibleRef.current) return;
-      const target = event.target as Element | null;
-      if (target?.closest?.("[data-audio-toggle]")) return;
-      playAudible();
-    };
-
-    window.addEventListener("pointerdown", unlock, { passive: true });
-    window.addEventListener("click", unlock, { passive: true });
-    window.addEventListener("touchend", unlock, { passive: true });
-    window.addEventListener("keydown", unlock, { passive: true });
-
     return () => {
       cancelled = true;
-      clearTimeout(fallbackTimer);
       playerRef.current = null;
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("click", unlock);
-      window.removeEventListener("touchend", unlock);
-      window.removeEventListener("keydown", unlock);
       try {
         instance?.destroy();
       } catch {
@@ -239,7 +181,6 @@ export function useQuranAudio() {
   const toggle = useCallback(() => {
     if (wantedRef.current) {
       wantedRef.current = false;
-      audibleRef.current = false;
       setWanted(false);
       setPlaying(false);
       pauseAll();
@@ -247,7 +188,6 @@ export function useQuranAudio() {
     }
 
     wantedRef.current = true;
-    audibleRef.current = true;
     setWanted(true);
     setPlaying(true);
     playAudible();
