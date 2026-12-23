@@ -66,6 +66,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${bricolage.variable} ${jakarta.variable} ${cairo.variable} ${jetbrains.variable}`}
     >
       <head>
+        <link rel="preconnect" href="https://www.youtube.com" />
+        <link rel="preconnect" href="https://s.ytimg.com" />
+        <link rel="preconnect" href="https://i.ytimg.com" />
+        <link rel="preload" as="script" href="https://www.youtube.com/iframe_api" />
         <script dangerouslySetInnerHTML={{ __html: applyPrePaint }} />
         <noscript>
           <style>{`[style*="opacity:0"],[style*="translateY"]{opacity:1!important;transform:none!important}`}</style>

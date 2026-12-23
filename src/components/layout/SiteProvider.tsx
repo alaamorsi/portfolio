@@ -15,7 +15,7 @@ import { useAudienceView } from "@/hooks/useAudienceView";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useProjectRoute } from "@/hooks/useProjectRoute";
-import { useQuranAudio } from "@/hooks/useQuranAudio";
+import { QURAN_EMBED_URL, useQuranAudio } from "@/hooks/useQuranAudio";
 import type { playTone } from "@/lib/sound";
 
 export type Theme = "light" | "dark";
@@ -118,11 +118,15 @@ export function SiteProvider({ children }: { children: ReactNode }) {
 
   return (
     <SiteContext.Provider value={value}>
-      {/* Off-screen YouTube audio player host */}
-      <div
-        ref={audio.containerRef}
-        aria-hidden
-        className="pointer-events-none fixed top-0 -left-[9999px] size-px overflow-hidden opacity-0"
+      {/* Immediately mounted off-screen YouTube audio player for fast pre-buffered playback */}
+      <iframe
+        ref={audio.iframeRef}
+        src={QURAN_EMBED_URL}
+        title="Quran recitation audio"
+        allow="autoplay; encrypted-media"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 -left-[9999px] size-px border-0 opacity-0"
       />
       {/* Framer reads this once, as each element mounts, so a saved choice remounts the page. */}
       <MotionConfig
