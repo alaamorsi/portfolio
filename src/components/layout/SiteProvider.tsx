@@ -15,7 +15,8 @@ import { useAudienceView } from "@/hooks/useAudienceView";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useProjectRoute } from "@/hooks/useProjectRoute";
-import { playTone } from "@/lib/sound";
+import { useQuranAudio } from "@/hooks/useQuranAudio";
+import type { playTone } from "@/lib/sound";
 
 export type Theme = "light" | "dark";
 
@@ -23,7 +24,10 @@ type Site = {
   /** False when the visitor or their system asked for less motion. */
   motion: boolean;
   toggleMotion: () => void;
+  /** True while background Quran recitation is playing. */
   sound: boolean;
+  /** True when the visitor wants background Quran recitation active (default: true). */
+  soundWanted: boolean;
   toggleSound: () => void;
   theme: Theme;
   toggleTheme: () => void;
@@ -51,7 +55,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [choice, setChoice] = useState<boolean | null>(null);
   const [themeChoice, setThemeChoice] = useState<Theme | null>(null);
   const [restored, setRestored] = useState(false);
-  const [sound, setSound] = useState(false);
+  const audio = useQuranAudio();
   const { view, setView } = useAudienceView();
   const { lang, isRtl, setLang } = useLanguage();
   const project = useProjectRoute();
@@ -78,12 +82,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  const play = useCallback<typeof playTone>(
-    (name) => {
-      if (sound) playTone(name);
-    },
-    [sound],
-  );
+  // Keep UI synth tones muted so Quran recitation plays uninterrupted.
+  const play = useCallback<typeof playTone>(() => undefined, []);
 
   const value = useMemo<Site>(
     () => ({
@@ -92,17 +92,14 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         localStorage.setItem("motion", motion ? "off" : "on");
         setChoice(!motion);
       },
-      sound,
-      toggleSound: () => {
-        if (!sound) playTone("open");
-        setSound(!sound);
-      },
+      sound: audio.playing,
+      soundWanted: audio.wanted,
+      toggleSound: audio.toggle,
       theme,
       toggleTheme: () => {
         const next: Theme = theme === "dark" ? "light" : "dark";
         localStorage.setItem("theme", next);
         setThemeChoice(next);
-        play("tick");
       },
       lang,
       isRtl,
@@ -110,18 +107,23 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       toggleLang: () => {
         const next: Lang = lang === "ar" ? "en" : "ar";
         setLang(next);
-        play("tick");
       },
       play,
       view,
       setView,
       project,
     }),
-    [motion, sound, theme, lang, isRtl, setLang, play, view, setView, project],
+    [motion, audio.playing, audio.wanted, audio.toggle, theme, lang, isRtl, setLang, play, view, setView, project],
   );
 
   return (
     <SiteContext.Provider value={value}>
+      {/* Off-screen YouTube audio player host */}
+      <div
+        ref={audio.containerRef}
+        aria-hidden
+        className="pointer-events-none fixed top-0 -left-[9999px] size-px overflow-hidden opacity-0"
+      />
       {/* Framer reads this once, as each element mounts, so a saved choice remounts the page. */}
       <MotionConfig
         key={String(restored)}

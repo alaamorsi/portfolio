@@ -8,13 +8,66 @@ import { getLocalizedData, uiCopy } from "@/data/i18n";
 import { useClock } from "@/hooks/useClock";
 import { scrollToId } from "@/lib/scroll";
 
-function Toggle({
-  kind,
+function AudioToggle({
+  label,
+  playing,
+  wanted,
+  ariaLabel,
+  onClick,
+}: {
+  label: string;
+  playing: boolean;
+  wanted: boolean;
+  ariaLabel: string;
+  onClick: () => void;
+}) {
+  const active = wanted;
+  return (
+    <button
+      type="button"
+      data-audio-toggle
+      aria-pressed={active}
+      aria-label={ariaLabel}
+      title={ariaLabel}
+      onClick={onClick}
+      className="meta flex min-h-9 items-center gap-1.5 rounded-full px-2 text-xs transition-colors hover:text-text sm:px-2.5"
+    >
+      <span
+        aria-hidden
+        className={`size-1.5 rounded-full transition-colors ${
+          playing ? "bg-accent" : active ? "bg-accent/70" : "bg-line"
+        }`}
+      />
+      <svg
+        viewBox="0 0 16 16"
+        aria-hidden
+        className={`size-3.5 transition-colors ${active ? "text-text" : "text-muted"}`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M2.5 6.2h2.2l3-2.5v8.6l-3-2.5H2.5z" />
+        {active ? (
+          <>
+            <path d="M10.4 5.5a3.2 3.2 0 0 1 0 5" />
+            <path d="M12.4 3.8a5.6 5.6 0 0 1 0 8.4" />
+          </>
+        ) : (
+          <path d="M10.5 6.3l3.2 3.4m0-3.4-3.2 3.4" />
+        )}
+      </svg>
+      <span className="hidden md:inline">{label}</span>
+    </button>
+  );
+}
+
+function MotionToggle({
   label,
   on,
   onClick,
 }: {
-  kind: "sound" | "motion";
   label: string;
   on: boolean;
   onClick: () => void;
@@ -32,38 +85,18 @@ function Toggle({
       />
       <span className="hidden md:inline">{label}</span>
       <span className="sr-only md:hidden">{label}</span>
-      {kind === "sound" ? (
-        <svg
-          viewBox="0 0 16 16"
-          aria-hidden
-          className="size-3.5 md:hidden"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M2.5 6.2h2.2l3-2.5v8.6l-3-2.5H2.5z" />
-          {on ? (
-            <path d="M10.5 5.3a3.6 3.6 0 0 1 0 5.4" />
-          ) : (
-            <path d="M10.5 6.5l3 3m0-3l-3 3" />
-          )}
-        </svg>
-      ) : (
-        <svg
-          viewBox="0 0 16 16"
-          aria-hidden
-          className="size-3.5 md:hidden"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M2.5 11.5c2.2-5 4-7 5.5-4s3.3 1 5.5-4" />
-        </svg>
-      )}
+      <svg
+        viewBox="0 0 16 16"
+        aria-hidden
+        className="size-3.5 md:hidden"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M2.5 11.5c2.2-5 4-7 5.5-4s3.3 1 5.5-4" />
+      </svg>
     </button>
   );
 }
@@ -222,8 +255,14 @@ export function Nav() {
                 onToggle={site.toggleTheme}
               />
               <span aria-hidden className="mx-0.5 h-4 w-px bg-line" />
-              <Toggle kind="sound" label={t.sound} on={site.sound} onClick={site.toggleSound} />
-              <Toggle kind="motion" label={t.motion} on={site.motion} onClick={site.toggleMotion} />
+              <AudioToggle
+                label={t.sound}
+                playing={site.sound}
+                wanted={site.soundWanted}
+                ariaLabel={site.soundWanted ? t.pauseAudio : t.playAudio}
+                onClick={site.toggleSound}
+              />
+              <MotionToggle label={t.motion} on={site.motion} onClick={site.toggleMotion} />
             </div>
           </div>
         </div>
