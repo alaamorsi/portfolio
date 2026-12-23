@@ -1,6 +1,7 @@
 "use client";
 
 import { useSite } from "@/components/layout/SiteProvider";
+import { FloatingPortrait } from "@/components/ui/FloatingPortrait";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { getLocalizedData, uiCopy } from "@/data/i18n";
@@ -12,19 +13,10 @@ export function TechAbout() {
   const { profile, timeline } = getLocalizedData(lang);
 
   return (
-    <section id="about" className="shell py-20 md:py-28">
+    <section id="about" className="shell scroll-mt-24 py-20 md:py-28">
       <div className="grid items-center gap-12 md:grid-cols-12">
-        <MotionReveal className="md:col-span-4">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-clip rounded-[22px] border border-line bg-surface shadow-[var(--shadow-card)]">
-            <img
-              src={asset("/portrait.webp")}
-              alt={profile.name}
-              width={880}
-              height={1100}
-              loading="lazy"
-              className="size-full object-cover"
-            />
-          </div>
+        <MotionReveal className="flex justify-center md:col-span-4">
+          <FloatingPortrait alt={profile.name} size="about" />
         </MotionReveal>
         <div className="md:col-span-7 md:col-start-6">
           <p className="meta">{t.eyebrow}</p>

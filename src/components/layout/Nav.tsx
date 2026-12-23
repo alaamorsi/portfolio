@@ -178,11 +178,13 @@ export function Nav() {
       ? [
           { id: "work", label: t.work },
           { id: "services", label: t.services },
+          { id: "about", label: t.about },
           { id: "contact", label: t.contact },
         ]
       : [
           { id: "work", label: t.work },
           { id: "stack", label: t.stack },
+          { id: "about", label: t.about },
           { id: "contact", label: t.contact },
         ];
 
@@ -281,9 +283,19 @@ export function Nav() {
             event.preventDefault();
             scrollToId("work");
           }}
-          className="flex min-h-9 items-center rounded-full px-3 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
+          className="flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
         >
           {t.work}
+        </a>
+        <a
+          href="#about"
+          onClick={(event) => {
+            event.preventDefault();
+            scrollToId("about");
+          }}
+          className="flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
+        >
+          {t.about}
         </a>
         <a
           href="#contact"
@@ -291,7 +303,7 @@ export function Nav() {
             event.preventDefault();
             scrollToId("contact");
           }}
-          className="flex min-h-9 items-center rounded-full px-3 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
+          className="flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
         >
           {t.contact}
         </a>

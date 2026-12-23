@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useSite } from "@/components/layout/SiteProvider";
+import { FloatingPortrait } from "@/components/ui/FloatingPortrait";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { getLocalizedData, uiCopy } from "@/data/i18n";
 import { socials } from "@/data/profile";
@@ -12,7 +13,7 @@ import { scrollToId } from "@/lib/scroll";
 export function Hero() {
   const { view, setView, play, lang, isRtl } = useSite();
   const t = uiCopy[lang].hero;
-  const { clientStats, techStats } = getLocalizedData(lang);
+  const { profile, clientStats, techStats } = getLocalizedData(lang);
   const arrow = isRtl ? "←" : "→";
 
   const copy =
@@ -22,7 +23,7 @@ export function Hero() {
           headline: t.clientHeadline,
           sub: t.clientSub,
           primaryLabel: t.clientPrimary,
-          secondary: { kind: "scroll" as const, label: t.clientSecondary, target: "contact" },
+          secondary: { kind: "scroll" as const, label: t.clientSecondary },
           stats: clientStats,
         }
       : {
@@ -50,73 +51,105 @@ export function Hero() {
 
   return (
     <section id="top" className="shell pt-24 pb-16 md:pt-28 md:pb-24">
-      <p className="rise meta flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span>{copy.eyebrow}</span>
-        <span aria-hidden className="text-line">
-          /
-        </span>
-        <span className="text-text/75">{t.nowAt}</span>
-      </p>
+      {/* First impression: Personal introduction + floating circular PNG portrait */}
+      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        {/* Identity & Headline */}
+        <div className="lg:col-span-8">
+          <div className="rise flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <p className="font-display text-2xl font-extrabold tracking-[-0.025em] text-text sm:text-3xl">
+              {profile.name}
+            </p>
+            <span aria-hidden className="text-line">
+              ·
+            </span>
+            <p className="text-sm font-semibold text-accent sm:text-base">{profile.role}</p>
+          </div>
 
-      <div className="mt-5 md:mt-6">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${lang}-${view}`}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: EXPO_OUT }}
-          >
-            <h1 className="font-display text-kinetic leading-[0.97] font-extrabold tracking-[-0.035em] text-balance max-w-[17ch]">
-              {copy.headline}
-            </h1>
-            <div className="mt-7 flex flex-col justify-between gap-6 lg:mt-8 lg:flex-row lg:items-end">
-              <p className="max-w-2xl text-lead leading-relaxed text-muted text-pretty">
-                {copy.sub}
-              </p>
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Magnetic>
+          <p className="rise meta mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span>{copy.eyebrow}</span>
+            <span aria-hidden className="text-line">
+              /
+            </span>
+            <span className="text-text/75">{t.nowAt}</span>
+          </p>
+
+          <div className="mt-5 md:mt-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${lang}-${view}`}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4, ease: EXPO_OUT }}
+              >
+                <h1 className="font-display text-kinetic leading-[0.97] font-extrabold tracking-[-0.035em] text-balance max-w-[16ch]">
+                  {copy.headline}
+                </h1>
+                <p className="mt-6 max-w-2xl text-lead leading-relaxed text-muted text-pretty">
+                  {copy.sub}
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <Magnetic>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        play("open");
+                        scrollToId("work");
+                      }}
+                      className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-fg shadow-sm transition-transform active:scale-95"
+                    >
+                      {copy.primaryLabel}
+                      <span aria-hidden>↓</span>
+                    </button>
+                  </Magnetic>
+                  {copy.secondary.kind === "link" ? (
+                    <a
+                      href={copy.secondary.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface-2 px-6 text-sm font-medium text-text transition-colors hover:border-text"
+                    >
+                      {copy.secondary.label}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => scrollToId("contact")}
+                      className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface-2 px-6 text-sm font-medium text-text transition-colors hover:border-text"
+                    >
+                      {copy.secondary.label}
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={() => {
-                      play("open");
-                      scrollToId("work");
-                    }}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-fg shadow-sm transition-transform active:scale-95"
+                    onClick={() => scrollToId("about")}
+                    className="inline-flex min-h-12 items-center rounded-full px-4 text-sm font-semibold text-muted transition-colors hover:text-accent"
                   >
-                    {copy.primaryLabel}
-                    <span aria-hidden>↓</span>
+                    {t.aboutCta}
                   </button>
-                </Magnetic>
-                {copy.secondary.kind === "link" ? (
-                  <a
-                    href={copy.secondary.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface-2 px-6 text-sm font-medium text-text transition-colors hover:border-text"
-                  >
-                    {copy.secondary.label}
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => scrollToId("contact")}
-                    className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface-2 px-6 text-sm font-medium text-text transition-colors hover:border-text"
-                  >
-                    {copy.secondary.label}
-                  </button>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Floating circular PNG portrait (clicks scroll smoothly to #about) */}
+        <div className="rise order-first flex justify-center lg:order-last lg:col-span-4 lg:justify-end">
+          <FloatingPortrait
+            alt={profile.name}
+            size="hero"
+            cursorLabel={t.portraitCursor}
+            caption={t.aboutCta}
+            onClick={() => scrollToId("about")}
+          />
+        </div>
       </div>
 
       {/* Interactive 2-card section gateway */}
       <div
         role="group"
         aria-label={t.gatewayAria}
-        className="rise mt-10 grid gap-4 [animation-delay:0.1s] md:mt-12 md:grid-cols-2 md:gap-5"
+        className="rise mt-12 grid gap-4 [animation-delay:0.1s] md:mt-14 md:grid-cols-2 md:gap-5"
       >
         {gateways.map((card) => {
           const active = view === card.id;

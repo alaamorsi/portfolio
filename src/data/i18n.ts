@@ -35,6 +35,7 @@ export const uiCopy = {
       work: "Work",
       services: "Services",
       stack: "Stack",
+      about: "About",
       contact: "Contact",
       sound: "Audio",
       playAudio: "Play Quran recitation (El-Minshawi — Al-Baqarah)",
@@ -49,6 +50,8 @@ export const uiCopy = {
     },
     hero: {
       nowAt: "Now at Maat, Cairo",
+      aboutCta: "About me ↓",
+      portraitCursor: "ABOUT ME",
       clientEyebrow: "Cairo, Egypt · Mobile & Web App Developer",
       clientHeadline: "I build mobile apps your customers love to open.",
       clientSub:
@@ -214,6 +217,7 @@ export const uiCopy = {
       work: "الأعمال",
       services: "الخدمات",
       stack: "التقنيات",
+      about: "عني",
       contact: "تواصل",
       sound: "الصوت",
       playAudio: "تشغيل تلاوة سورة البقرة (الشيخ المنشاوي)",
@@ -228,6 +232,8 @@ export const uiCopy = {
     },
     hero: {
       nowAt: "حاليًا في ماعت، القاهرة",
+      aboutCta: "تعرّف عليّ ↓",
+      portraitCursor: "عني",
       clientEyebrow: "القاهرة، مصر · مطوّر تطبيقات موبايل وويب",
       clientHeadline: "أبني تطبيقات موبايل يحب عملاؤك استخدامها كل يوم.",
       clientSub:

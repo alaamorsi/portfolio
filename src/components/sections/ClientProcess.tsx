@@ -1,10 +1,10 @@
 "use client";
 
 import { useSite } from "@/components/layout/SiteProvider";
+import { FloatingPortrait } from "@/components/ui/FloatingPortrait";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { getLocalizedData, uiCopy } from "@/data/i18n";
-import { asset } from "@/lib/asset";
 import { scrollToId } from "@/lib/scroll";
 
 export function ClientProcess() {
@@ -13,7 +13,7 @@ export function ClientProcess() {
   const { processSteps, profile, whyChooseMe } = getLocalizedData(lang);
 
   return (
-    <section id="about" className="shell py-20 md:py-32">
+    <section id="process" className="shell py-20 md:py-32">
       {/* 4-step workflow */}
       <div>
         <p className="meta">{t.workflowEyebrow}</p>
@@ -39,19 +39,13 @@ export function ClientProcess() {
         </div>
       </div>
 
-      {/* Why choose me + portrait */}
-      <div className="mt-20 grid items-center gap-12 border-t border-line pt-16 md:mt-28 md:grid-cols-12 md:pt-20">
-        <MotionReveal className="md:col-span-4">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-clip rounded-[24px] border border-line bg-surface shadow-[var(--shadow-card)]">
-            <img
-              src={asset("/portrait.webp")}
-              alt={profile.name}
-              width={880}
-              height={1100}
-              loading="lazy"
-              className="size-full object-cover"
-            />
-          </div>
+      {/* About / Why choose me + floating circular portrait */}
+      <div
+        id="about"
+        className="mt-20 grid scroll-mt-24 items-center gap-12 border-t border-line pt-16 md:mt-28 md:grid-cols-12 md:pt-20"
+      >
+        <MotionReveal className="flex justify-center md:col-span-4">
+          <FloatingPortrait alt={profile.name} size="about" />
         </MotionReveal>
 
         <div className="md:col-span-7 md:col-start-6">
