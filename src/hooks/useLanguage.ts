@@ -3,14 +3,7 @@ import type { Lang } from "@/data/types";
 
 const readLang = (): Lang => {
   const param = new URLSearchParams(window.location.search).get("lang");
-  if (param === "ar" || param === "en") return param;
-  try {
-    const saved = localStorage.getItem("lang");
-    if (saved === "ar" || saved === "en") return saved;
-  } catch {
-    // ignore storage errors
-  }
-  return "en";
+  return param === "ar" ? "ar" : "en";
 };
 
 const applyDocLang = (lang: Lang) => {
@@ -18,11 +11,16 @@ const applyDocLang = (lang: Lang) => {
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 };
 
-/** Keeps the active language (en | ar) synced across <html lang/dir>, localStorage, and ?lang=. */
+/** Defaults to English on the root URL; switches to Arabic via ?lang=ar or the Nav toggle. */
 export function useLanguage() {
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
+    try {
+      localStorage.removeItem("lang");
+    } catch {
+      // ignore storage errors
+    }
     const sync = () => {
       const next = readLang();
       applyDocLang(next);
@@ -35,11 +33,6 @@ export function useLanguage() {
 
   const setLang = useCallback((next: Lang) => {
     applyDocLang(next);
-    try {
-      localStorage.setItem("lang", next);
-    } catch {
-      // ignore storage errors
-    }
     const params = new URLSearchParams(window.location.search);
     if (next === "ar") params.set("lang", "ar");
     else params.delete("lang");

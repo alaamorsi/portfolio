@@ -54,8 +54,8 @@ export const viewport: Viewport = {
   ],
 };
 
-/** Applies saved/system motion, theme, language/RTL, and audience lens before first paint. */
-const applyPrePaint = `let m,v,t,l;try{m=localStorage.getItem("motion");t=localStorage.getItem("theme");l=localStorage.getItem("lang")}catch{}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{let p=new URLSearchParams(location.search);v=p.get("view");let ql=p.get("lang");if(ql==="ar"||ql==="en")l=ql}catch{}document.documentElement.dataset.view=v==="technical"?"technical":"client";let lang=l==="ar"?"ar":"en";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr"`;
+/** Applies saved/system motion, theme, URL language/RTL (English by default), and audience lens before first paint. */
+const applyPrePaint = `let m,v,t,lang="en";try{m=localStorage.getItem("motion");t=localStorage.getItem("theme");localStorage.removeItem("lang")}catch{}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{let p=new URLSearchParams(location.search);v=p.get("view");if(p.get("lang")==="ar")lang="ar"}catch{}document.documentElement.dataset.view=v==="technical"?"technical":"client";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr"`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
