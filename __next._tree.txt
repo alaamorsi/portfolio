@@ -1,8 +1,9 @@
-:HL["/portfolio/_next/static/chunks/43ke8hv5lw2vr.css","style"]
+:HL["/portfolio/_next/static/chunks/3gt_ewmcct3ol.css","style"]
 :HL["/portfolio/_next/static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/portfolio/_next/static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/portfolio/_next/static/media/ccec9650a2860370-s.p.1n39pr48h_zbv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/portfolio/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/portfolio/_next/static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["https://www.youtube.com/iframe_api","script"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"vBtOp9Blrbh_slv7Jqyb-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"7q1bvrDQGnsuJbKSNY1uB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
