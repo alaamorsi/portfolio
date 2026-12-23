@@ -207,17 +207,17 @@ export function useQuranAudio() {
       })
       .catch(() => undefined);
 
-    // Unmute the already-buffered stream instantaneously on the very first user gesture anywhere.
+    // Unmute the already-buffered stream on the first user gesture (including iOS Safari click/touchend).
     const unlock = (event: Event) => {
       if (!wantedRef.current || audibleRef.current) return;
       const target = event.target as Element | null;
       if (target?.closest?.("[data-audio-toggle]")) return;
       playAudible();
-      audibleRef.current = true;
-      setPlaying(true);
     };
 
     window.addEventListener("pointerdown", unlock, { passive: true });
+    window.addEventListener("click", unlock, { passive: true });
+    window.addEventListener("touchend", unlock, { passive: true });
     window.addEventListener("keydown", unlock, { passive: true });
 
     return () => {
@@ -225,6 +225,8 @@ export function useQuranAudio() {
       clearTimeout(fallbackTimer);
       playerRef.current = null;
       window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("click", unlock);
+      window.removeEventListener("touchend", unlock);
       window.removeEventListener("keydown", unlock);
       try {
         instance?.destroy();
