@@ -94,6 +94,22 @@ html[data-theme="dark"] {
   }
 }
 
+/* Native Arabic typography: switch display/sans to Cairo and disable negative tracking so connected glyphs never split. */
+html[lang="ar"] body {
+  font-family: var(--font-arabic), var(--font-sans), sans-serif;
+}
+
+html[lang="ar"] .font-display {
+  font-family: var(--font-arabic), var(--font-display), sans-serif;
+  letter-spacing: 0 !important;
+  line-height: 1.18;
+}
+
+html[lang="ar"] .meta {
+  font-family: var(--font-arabic), var(--font-mono), sans-serif;
+  letter-spacing: 0;
+}
+
 .grain-overlay {
   position: fixed;
   inset: 0;

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Cairo, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
@@ -13,6 +13,12 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+});
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-arabic",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -48,15 +54,16 @@ export const viewport: Viewport = {
   ],
 };
 
-/** Applies saved/system motion, theme, and active audience lens before first paint. */
-const applyPrePaint = `let m,v,t;try{m=localStorage.getItem("motion");t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{v=new URLSearchParams(location.search).get("view")}catch{}document.documentElement.dataset.view=v==="technical"?"technical":"client"`;
+/** Applies saved/system motion, theme, language/RTL, and audience lens before first paint. */
+const applyPrePaint = `let m,v,t,l;try{m=localStorage.getItem("motion");t=localStorage.getItem("theme");l=localStorage.getItem("lang")}catch{}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{let p=new URLSearchParams(location.search);v=p.get("view");let ql=p.get("lang");if(ql==="ar"||ql==="en")l=ql}catch{}document.documentElement.dataset.view=v==="technical"?"technical":"client";let lang=l==="ar"?"ar":"en";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr"`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      dir="ltr"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${bricolage.variable} ${jakarta.variable} ${cairo.variable} ${jetbrains.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyPrePaint }} />

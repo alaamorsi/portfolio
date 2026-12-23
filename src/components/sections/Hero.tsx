@@ -3,56 +3,41 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useSite } from "@/components/layout/SiteProvider";
 import { Magnetic } from "@/components/ui/Magnetic";
-import { clientStats, profile, socials, techStats } from "@/data/profile";
+import { getLocalizedData, uiCopy } from "@/data/i18n";
+import { socials } from "@/data/profile";
 import type { AudienceView } from "@/data/types";
 import { EXPO_OUT, snappySpring } from "@/lib/motion";
 import { scrollToId } from "@/lib/scroll";
 
-const content = {
-  client: {
-    eyebrow: `${profile.city}, ${profile.country} · Mobile & Web App Developer`,
-    headline: "I build mobile apps your customers love to open.",
-    sub: "From first screen to Google Play, the App Store, and the web — fast, reliable apps explained in plain English and backed by live products.",
-    primaryCta: { label: "See My Work", target: "work" },
-    secondaryCta: { label: "Start a Project", target: "contact" },
-    stats: clientStats,
-  },
-  technical: {
-    eyebrow: `React Native · React · Flutter · TypeScript · ${profile.city}`,
-    headline: "Production mobile & web engineering. Real\u2011time, offline\u2011first, fast.",
-    sub: "Currently at Maat building Maat Stays in an Nx/pnpm monorepo (React 19 + React Native / Expo Router). I also ship modular Flutter apps with BLoC/MVVM, real-time messaging, and fast local storage.",
-    primaryCta: { label: "Inspect Work & Code", target: "work" },
-    secondaryCta: { label: "GitHub Profile", href: socials[0].href },
-    stats: techStats,
-  },
-} as const;
-
-const gateways: {
-  id: AudienceView;
-  tag: string;
-  title: string;
-  desc: string;
-  meta: string;
-}[] = [
-  {
-    id: "client",
-    tag: "01 · Non-technical overview",
-    title: "For Clients & Founders",
-    desc: "See the real apps I’ve launched, what I can build for you, and how we go from idea to store launch.",
-    meta: "Work first · Outcomes · Process",
-  },
-  {
-    id: "technical",
-    tag: "02 · Engineering overview",
-    title: "For Technical Teams",
-    desc: "Explore React Native & React monorepo architecture, Flutter BLoC/MVVM systems, stack matrix, and open-source code.",
-    meta: "Specs · Stack · GitHub repos",
-  },
-];
-
 export function Hero() {
-  const { view, setView, play } = useSite();
-  const copy = content[view];
+  const { view, setView, play, lang, isRtl } = useSite();
+  const t = uiCopy[lang].hero;
+  const { clientStats, techStats } = getLocalizedData(lang);
+  const arrow = isRtl ? "←" : "→";
+
+  const copy =
+    view === "client"
+      ? {
+          eyebrow: t.clientEyebrow,
+          headline: t.clientHeadline,
+          sub: t.clientSub,
+          primaryLabel: t.clientPrimary,
+          secondary: { kind: "scroll" as const, label: t.clientSecondary, target: "contact" },
+          stats: clientStats,
+        }
+      : {
+          eyebrow: t.techEyebrow,
+          headline: t.techHeadline,
+          sub: t.techSub,
+          primaryLabel: t.techPrimary,
+          secondary: { kind: "link" as const, label: t.techSecondary, href: socials[0].href },
+          stats: techStats,
+        };
+
+  const gateways: { id: AudienceView; tag: string; title: string; desc: string; meta: string }[] = [
+    { id: "client", ...t.gateways.client },
+    { id: "technical", ...t.gateways.technical },
+  ];
 
   const selectView = (next: AudienceView) => {
     if (next === view) {
@@ -65,20 +50,18 @@ export function Hero() {
 
   return (
     <section id="top" className="shell pt-24 pb-16 md:pt-28 md:pb-24">
-      {/* Editorial eyebrow (no pulsing pill) */}
       <p className="rise meta flex flex-wrap items-center gap-x-3 gap-y-1">
         <span>{copy.eyebrow}</span>
         <span aria-hidden className="text-line">
           /
         </span>
-        <span className="text-text/75">Now at Maat, Cairo</span>
+        <span className="text-text/75">{t.nowAt}</span>
       </p>
 
-      {/* Main kinetic heading */}
       <div className="mt-5 md:mt-6">
         <AnimatePresence mode="wait">
           <motion.div
-            key={view}
+            key={`${lang}-${view}`}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -97,40 +80,32 @@ export function Hero() {
                     type="button"
                     onClick={() => {
                       play("open");
-                      scrollToId(copy.primaryCta.target);
+                      scrollToId("work");
                     }}
                     className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-fg shadow-sm transition-transform active:scale-95"
                   >
-                    {copy.primaryCta.label}
+                    {copy.primaryLabel}
                     <span aria-hidden>↓</span>
                   </button>
                 </Magnetic>
-                {(() => {
-                  const secondary = copy.secondaryCta;
-                  if ("href" in secondary) {
-                    return (
-                      <a
-                        href={secondary.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface-2 px-6 text-sm font-medium text-text transition-colors hover:border-text"
-                      >
-                        {secondary.label}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    );
-                  }
-                  const target = secondary.target;
-                  return (
-                    <button
-                      type="button"
-                      onClick={() => scrollToId(target)}
-                      className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface-2 px-6 text-sm font-medium text-text transition-colors hover:border-text"
-                    >
-                      {secondary.label}
-                    </button>
-                  );
-                })()}
+                {copy.secondary.kind === "link" ? (
+                  <a
+                    href={copy.secondary.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface-2 px-6 text-sm font-medium text-text transition-colors hover:border-text"
+                  >
+                    {copy.secondary.label}
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => scrollToId("contact")}
+                    className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface-2 px-6 text-sm font-medium text-text transition-colors hover:border-text"
+                  >
+                    {copy.secondary.label}
+                  </button>
+                )}
               </div>
             </div>
           </motion.div>
@@ -140,7 +115,7 @@ export function Hero() {
       {/* Interactive 2-card section gateway */}
       <div
         role="group"
-        aria-label="Choose which section of the portfolio to explore"
+        aria-label={t.gatewayAria}
         className="rise mt-10 grid gap-4 [animation-delay:0.1s] md:mt-12 md:grid-cols-2 md:gap-5"
       >
         {gateways.map((card) => {
@@ -151,7 +126,7 @@ export function Hero() {
               type="button"
               onClick={() => selectView(card.id)}
               aria-pressed={active}
-              className={`group relative overflow-hidden rounded-[22px] border p-6 text-left transition-[transform,border-color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 md:p-7 ${
+              className={`group relative overflow-hidden rounded-[22px] border p-6 text-start transition-[transform,border-color,background-color,box-shadow] duration-300 hover:-translate-y-0.5 md:p-7 ${
                 active
                   ? "border-line bg-surface-2 shadow-[var(--shadow-card)]"
                   : "border-line/80 bg-surface/65 hover:border-muted/60 hover:bg-surface-2/80"
@@ -174,7 +149,7 @@ export function Hero() {
                       : "border border-line bg-surface-2 text-muted group-hover:text-text"
                   }`}
                 >
-                  {active ? "Active view" : "Switch view →"}
+                  {active ? t.activeView : `${t.switchView} ${arrow}`}
                 </span>
               </div>
               <h2 className="mt-4 font-display text-xl font-bold tracking-[-0.02em] text-text md:text-2xl">

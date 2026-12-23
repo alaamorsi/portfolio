@@ -1,24 +1,27 @@
 "use client";
 
+import { useSite } from "@/components/layout/SiteProvider";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { RevealText } from "@/components/ui/RevealText";
-import { skillGroups, tools } from "@/data/profile";
+import { getLocalizedData, uiCopy } from "@/data/i18n";
+import { tools } from "@/data/profile";
 
 export function TechStack() {
+  const { lang } = useSite();
+  const t = uiCopy[lang].techStack;
+  const { skillGroups } = getLocalizedData(lang);
+
   return (
     <section id="stack" className="overflow-clip pt-20 pb-10 md:pt-28 md:pb-14">
       <div className="shell">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="meta">Toolbox · Verified production skills</p>
+            <p className="meta">{t.eyebrow}</p>
             <RevealText className="mt-3 font-display text-title leading-tight font-bold tracking-[-0.03em]">
-              Technical stack
+              {t.title}
             </RevealText>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            Focused on predictable cross-platform delivery across mobile, desktop, real-time data,
-            and store operations.
-          </p>
+          <p className="max-w-md text-sm leading-relaxed text-muted">{t.subtitle}</p>
         </div>
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -34,7 +37,7 @@ export function TechStack() {
                   </div>
                   <p className="meta mt-1 text-xs">{group.subtitle}</p>
                 </div>
-                <ul className="mt-5 flex flex-wrap gap-2">
+                <ul dir="ltr" className="mt-5 flex flex-wrap gap-2 rtl:justify-end">
                   {group.items.map((item) => (
                     <li
                       key={item}
@@ -50,8 +53,9 @@ export function TechStack() {
         </div>
       </div>
 
-      {/* Smooth marquee strip */}
+      {/* Smooth marquee strip (dir="ltr" so infinite -50% loop stays seamless in RTL) */}
       <div
+        dir="ltr"
         className="mt-16 border-y border-line py-5 md:mt-20"
         aria-label={`Tools: ${tools.join(", ")}`}
         role="img"

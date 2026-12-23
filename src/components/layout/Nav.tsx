@@ -4,29 +4,39 @@ import { useEffect, useState } from "react";
 import { useSite } from "@/components/layout/SiteProvider";
 import { AudienceSwitcher } from "@/components/ui/AudienceSwitcher";
 import { Magnetic } from "@/components/ui/Magnetic";
-import { profile } from "@/data/profile";
+import { getLocalizedData, uiCopy } from "@/data/i18n";
 import { useClock } from "@/hooks/useClock";
 import { scrollToId } from "@/lib/scroll";
 
-function Toggle({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+function Toggle({
+  kind,
+  label,
+  on,
+  onClick,
+}: {
+  kind: "sound" | "motion";
+  label: string;
+  on: boolean;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className="meta flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs transition-colors hover:text-text"
+      className="meta flex min-h-9 items-center gap-1.5 rounded-full px-2 text-xs transition-colors hover:text-text sm:px-2.5"
     >
       <span
         aria-hidden
         className={`size-1.5 rounded-full transition-colors ${on ? "bg-accent" : "bg-line"}`}
       />
-      <span className="hidden sm:inline">{label}</span>
-      <span className="sr-only sm:hidden">{label}</span>
-      {label === "Sound" ? (
+      <span className="hidden md:inline">{label}</span>
+      <span className="sr-only md:hidden">{label}</span>
+      {kind === "sound" ? (
         <svg
           viewBox="0 0 16 16"
           aria-hidden
-          className="size-3.5 sm:hidden"
+          className="size-3.5 md:hidden"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.6"
@@ -44,7 +54,7 @@ function Toggle({ label, on, onClick }: { label: string; on: boolean; onClick: (
         <svg
           viewBox="0 0 16 16"
           aria-hidden
-          className="size-3.5 sm:hidden"
+          className="size-3.5 md:hidden"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.6"
@@ -58,16 +68,26 @@ function Toggle({ label, on, onClick }: { label: string; on: boolean; onClick: (
   );
 }
 
-function ThemeToggle({ theme, onToggle }: { theme: "light" | "dark"; onToggle: () => void }) {
+function ThemeToggle({
+  theme,
+  label,
+  ariaLabel,
+  onToggle,
+}: {
+  theme: "light" | "dark";
+  label: string;
+  ariaLabel: string;
+  onToggle: () => void;
+}) {
   const isDark = theme === "dark";
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-pressed={isDark}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="meta flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs text-text transition-colors hover:text-accent"
+      aria-label={ariaLabel}
+      title={ariaLabel}
+      className="meta flex min-h-9 items-center gap-1.5 rounded-full px-2 text-xs text-text transition-colors hover:text-accent sm:px-2.5"
     >
       {isDark ? (
         <svg
@@ -97,19 +117,21 @@ function ThemeToggle({ theme, onToggle }: { theme: "light" | "dark"; onToggle: (
           <path d="M13.2 9.6A5.5 5.5 0 0 1 6.4 2.8a5.5 5.5 0 1 0 6.8 6.8Z" />
         </svg>
       )}
-      <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
+      <span className="hidden md:inline">{label}</span>
     </button>
   );
 }
 
 /** Isolated clock component so ticks only re-render the time text. */
-function Clock() {
-  return <time>{useClock(profile.timeZone)}</time>;
+function Clock({ timeZone }: { timeZone: string }) {
+  return <time dir="ltr">{useClock(timeZone)}</time>;
 }
 
 export function Nav() {
   const site = useSite();
   const [scrolled, setScrolled] = useState(false);
+  const t = uiCopy[site.lang].nav;
+  const { profile } = getLocalizedData(site.lang);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -121,14 +143,14 @@ export function Nav() {
   const sectionLinks =
     site.view === "client"
       ? [
-          { id: "work", label: "Work" },
-          { id: "services", label: "Services" },
-          { id: "contact", label: "Contact" },
+          { id: "work", label: t.work },
+          { id: "services", label: t.services },
+          { id: "contact", label: t.contact },
         ]
       : [
-          { id: "work", label: "Work" },
-          { id: "stack", label: "Stack" },
-          { id: "contact", label: "Contact" },
+          { id: "work", label: t.work },
+          { id: "stack", label: t.stack },
+          { id: "contact", label: t.contact },
         ];
 
   return (
@@ -140,21 +162,22 @@ export function Nav() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="shell flex h-16 items-center justify-between gap-3 md:h-[4.5rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          {/* Left: Monogram + live Cairo clock */}
+        <div className="shell flex h-16 items-center justify-between gap-2 md:h-[4.5rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          {/* Start: Monogram + live Cairo clock */}
           <div className="flex items-center gap-2.5">
             <Magnetic>
               <button
                 type="button"
                 onClick={() => scrollToId("top")}
-                aria-label="Back to top"
+                aria-label={t.backToTop}
                 className="grid size-10 place-items-center rounded-full bg-text font-display text-sm font-bold text-canvas transition-transform active:scale-95"
               >
                 {profile.mark}
               </button>
             </Magnetic>
-            <p className="meta hidden h-10 items-center rounded-full border border-line bg-surface-2/80 px-3.5 whitespace-pre tabular-nums sm:flex">
-              {profile.city} <Clock />
+            <p className="meta hidden h-10 items-center gap-2 rounded-full border border-line bg-surface-2/80 px-3.5 whitespace-nowrap tabular-nums sm:flex">
+              <span>{profile.city}</span>
+              <Clock timeZone={profile.timeZone} />
             </p>
           </div>
 
@@ -163,9 +186,9 @@ export function Nav() {
             <AudienceSwitcher idPrefix="nav" />
           </div>
 
-          {/* Right: Contextual links + utility toggles */}
+          {/* End: Contextual links + language, theme, sound, motion toggles */}
           <div className="flex items-center justify-self-end gap-2">
-            <nav aria-label="Page sections" className="hidden items-center xl:flex">
+            <nav aria-label={t.work} className="hidden items-center xl:flex">
               {sectionLinks.map(({ id, label }) => (
                 <a
                   key={id}
@@ -182,10 +205,25 @@ export function Nav() {
               ))}
             </nav>
             <div className="flex items-center rounded-full border border-line bg-surface-2/80 px-1 py-0.5">
-              <ThemeToggle theme={site.theme} onToggle={site.toggleTheme} />
+              <button
+                type="button"
+                onClick={site.toggleLang}
+                aria-label={t.switchLangAria}
+                title={t.switchLangAria}
+                className="flex min-h-9 items-center rounded-full px-2.5 text-xs font-semibold text-text transition-colors hover:text-accent"
+              >
+                {t.switchLangLabel}
+              </button>
               <span aria-hidden className="mx-0.5 h-4 w-px bg-line" />
-              <Toggle label="Sound" on={site.sound} onClick={site.toggleSound} />
-              <Toggle label="Motion" on={site.motion} onClick={site.toggleMotion} />
+              <ThemeToggle
+                theme={site.theme}
+                label={site.theme === "dark" ? t.light : t.dark}
+                ariaLabel={site.theme === "dark" ? t.switchToLight : t.switchToDark}
+                onToggle={site.toggleTheme}
+              />
+              <span aria-hidden className="mx-0.5 h-4 w-px bg-line" />
+              <Toggle kind="sound" label={t.sound} on={site.sound} onClick={site.toggleSound} />
+              <Toggle kind="motion" label={t.motion} on={site.motion} onClick={site.toggleMotion} />
             </div>
           </div>
         </div>
@@ -193,7 +231,7 @@ export function Nav() {
 
       {/* Mobile floating dock: Audience Switcher + quick jump buttons */}
       <nav
-        aria-label="Quick navigation"
+        aria-label={t.work}
         className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-glass p-1.5 shadow-[var(--shadow-card)] backdrop-blur-md lg:hidden"
       >
         <AudienceSwitcher idPrefix="dock" compact />
@@ -204,9 +242,9 @@ export function Nav() {
             event.preventDefault();
             scrollToId("work");
           }}
-          className="flex min-h-9 items-center rounded-full px-3 text-xs font-medium text-text transition-colors hover:bg-surface"
+          className="flex min-h-9 items-center rounded-full px-3 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
         >
-          Work
+          {t.work}
         </a>
         <a
           href="#contact"
@@ -214,9 +252,9 @@ export function Nav() {
             event.preventDefault();
             scrollToId("contact");
           }}
-          className="flex min-h-9 items-center rounded-full px-3 text-xs font-medium text-text transition-colors hover:bg-surface"
+          className="flex min-h-9 items-center rounded-full px-3 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
         >
-          Contact
+          {t.contact}
         </a>
       </nav>
     </>

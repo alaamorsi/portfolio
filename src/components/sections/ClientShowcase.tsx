@@ -5,11 +5,13 @@ import { Showreel } from "@/components/sections/Showreel";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { RevealText } from "@/components/ui/RevealText";
 import { Stage } from "@/components/ui/Stage";
-import { projects } from "@/data/projects";
+import { getLocalizedProjects, uiCopy } from "@/data/i18n";
 import type { Project } from "@/data/types";
 
 function FeaturedStoreRow({ project, reverse = false }: { project: Project; reverse?: boolean }) {
-  const { project: route, play } = useSite();
+  const { project: route, play, lang, isRtl } = useSite();
+  const t = uiCopy[lang].clientShowcase;
+  const arrow = isRtl ? "←" : "→";
   const openCase = () => {
     play("open");
     route.open(project.slug);
@@ -20,15 +22,15 @@ function FeaturedStoreRow({ project, reverse = false }: { project: Project; reve
       <article className="group grid overflow-hidden rounded-[26px] border border-line bg-surface-2 shadow-[var(--shadow-card)] lg:grid-cols-12">
         {/* Visual column */}
         <div
-          data-cursor="VIEW STORY"
+          data-cursor={t.cursor}
           className={`relative min-h-[22rem] bg-surface sm:min-h-[26rem] lg:col-span-6 lg:min-h-[30rem] ${
-            reverse ? "lg:order-2 lg:border-l lg:border-line" : "lg:border-r lg:border-line"
+            reverse ? "lg:order-2 lg:border-s lg:border-line" : "lg:border-e lg:border-line"
           } max-lg:border-b max-lg:border-line`}
         >
           <button
             type="button"
             onClick={openCase}
-            aria-label={`Open ${project.title} story`}
+            aria-label={`${t.readStory}: ${project.title}`}
             className="absolute inset-0 block size-full"
           >
             <Stage media={project.media} />
@@ -53,11 +55,11 @@ function FeaturedStoreRow({ project, reverse = false }: { project: Project; reve
 
             <ul className="mt-6 space-y-3 border-t border-line pt-6">
               {project.client.outcomes.map((outcome) => (
-                <li key={outcome} className="flex items-start gap-3 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
-                  <span
-                    aria-hidden
-                    className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
-                  />
+                <li
+                  key={outcome}
+                  className="flex items-start gap-3 text-sm leading-relaxed text-muted sm:text-[0.9375rem]"
+                >
+                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
                   <span>{outcome}</span>
                 </li>
               ))}
@@ -70,8 +72,8 @@ function FeaturedStoreRow({ project, reverse = false }: { project: Project; reve
               onClick={openCase}
               className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-text px-4 text-sm font-semibold whitespace-nowrap text-canvas transition-colors hover:bg-accent hover:text-accent-fg"
             >
-              Read Full Story
-              <span aria-hidden>→</span>
+              {t.readStory}
+              <span aria-hidden>{arrow}</span>
             </button>
             {project.links.map((link) => (
               <a
@@ -82,7 +84,6 @@ function FeaturedStoreRow({ project, reverse = false }: { project: Project; reve
                 className="inline-flex min-h-10 items-center rounded-full border border-line bg-surface/50 px-3.5 text-sm font-medium whitespace-nowrap text-text transition-colors hover:border-accent"
               >
                 {link.label}
-                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
           </div>
@@ -93,17 +94,20 @@ function FeaturedStoreRow({ project, reverse = false }: { project: Project; reve
 }
 
 function SecondaryClientCard({ project, delay }: { project: Project; delay: number }) {
-  const { project: route, play } = useSite();
+  const { project: route, play, lang, isRtl } = useSite();
+  const t = uiCopy[lang].clientShowcase;
+  const arrow = isRtl ? "←" : "→";
+
   return (
     <MotionReveal delay={delay}>
       <article
-        data-cursor="VIEW STORY"
+        data-cursor={t.cursor}
         className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-surface-2 shadow-[var(--shadow-card)] transition-transform duration-300 hover:-translate-y-1"
       >
         <div className="relative h-[clamp(17rem,26vw,22rem)] overflow-clip border-b border-line bg-surface">
-          {project.media && <Stage media={project.media} />}
+          <Stage media={project.media} />
           {project.client.interactiveBadge && (
-            <span className="absolute right-4 bottom-4 rounded-full border border-line bg-canvas/90 px-3 py-1 font-mono text-[11px] font-medium text-text backdrop-blur-sm">
+            <span className="absolute end-4 bottom-4 rounded-full border border-line bg-canvas/90 px-3 py-1 font-mono text-[11px] font-medium text-text backdrop-blur-sm">
               {project.client.interactiveBadge}
             </span>
           )}
@@ -120,7 +124,7 @@ function SecondaryClientCard({ project, delay }: { project: Project; delay: numb
                 play("open");
                 route.open(project.slug);
               }}
-              className="text-left after:absolute after:inset-0"
+              className="text-start after:absolute after:inset-0"
             >
               {project.title}
             </button>
@@ -132,9 +136,12 @@ function SecondaryClientCard({ project, delay }: { project: Project; delay: numb
             {project.client.outcomes[0]}
           </p>
           <div className="mt-5 flex items-center justify-between gap-4 text-sm font-semibold text-accent">
-            <span>View story</span>
-            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-              →
+            <span>{t.viewStory}</span>
+            <span
+              aria-hidden
+              className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+            >
+              {arrow}
             </span>
           </div>
         </div>
@@ -145,8 +152,11 @@ function SecondaryClientCard({ project, delay }: { project: Project; delay: numb
 
 /** Client-first view: Showreel followed immediately by live store results and plain-English case studies. */
 export function ClientShowcase() {
-  const featured = projects.filter((p) => p.featured);
-  const more = projects.filter((p) => !p.featured);
+  const { lang } = useSite();
+  const t = uiCopy[lang].clientShowcase;
+  const localizedProjects = getLocalizedProjects(lang);
+  const featured = localizedProjects.filter((p) => p.featured);
+  const more = localizedProjects.filter((p) => !p.featured);
 
   return (
     <>
@@ -154,14 +164,13 @@ export function ClientShowcase() {
       <section id="work" className="shell pb-24 md:pb-32">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="meta">Selected results · Proof before promises</p>
+            <p className="meta">{t.eyebrow}</p>
             <RevealText className="mt-3 font-display text-title leading-tight font-bold tracking-[-0.03em]">
-              Real apps I’ve built
+              {t.title}
             </RevealText>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted md:text-[0.9375rem]">
-            Start with the finished products — live on Google Play and the App Store, plus focused
-            apps solving real everyday problems.
+            {t.subtitle}
           </p>
         </div>
 
@@ -176,9 +185,9 @@ export function ClientShowcase() {
         <div className="mt-16 md:mt-20">
           <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-line pb-4">
             <h3 className="font-display text-xl font-bold tracking-[-0.02em] md:text-2xl">
-              More apps I’ve designed &amp; built
+              {t.moreTitle}
             </h3>
-            <span className="meta">{more.length} projects</span>
+            <span className="meta">{t.projectsCount(more.length)}</span>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
             {more.map((project, index) => (

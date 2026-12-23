@@ -3,28 +3,25 @@
 import { useSite } from "@/components/layout/SiteProvider";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { MotionReveal } from "@/components/ui/MotionReveal";
+import { uiCopy } from "@/data/i18n";
 
 export function ViewBridge() {
-  const { view, setView, play } = useSite();
+  const { view, setView, play, lang, isRtl } = useSite();
+  const t = uiCopy[lang].viewBridge;
   const isClient = view === "client";
+  const arrow = isRtl ? "←" : "→";
 
   const target = isClient ? "technical" : "client";
-  const heading = isClient
-    ? "Hiring an engineer or evaluating my technical depth?"
-    : "Prefer a plain-English overview focused on product outcomes?";
-  const body = isClient
-    ? "Switch to the Technical Section to inspect React Native & React monorepo architecture, Flutter BLoC/MVVM patterns, integrations, and open-source repos."
-    : "Switch to the Client Section to see live app results, services offered, and the step-by-step path from idea to App Store launch.";
-  const cta = isClient ? "Switch to Technical Section →" : "Switch to Client Section →";
+  const heading = isClient ? t.clientHeading : t.techHeading;
+  const body = isClient ? t.clientBody : t.techBody;
+  const cta = `${isClient ? t.toTech : t.toClient} ${arrow}`;
 
   return (
     <section className="shell pb-16 md:pb-24">
       <MotionReveal>
         <div className="flex flex-col justify-between gap-6 rounded-[24px] border border-line bg-surface p-7 sm:p-9 lg:flex-row lg:items-center lg:p-11">
           <div className="max-w-2xl">
-            <p className="meta">
-              {isClient ? "Viewing: Client Section" : "Viewing: Technical Section"}
-            </p>
+            <p className="meta">{isClient ? t.viewingClient : t.viewingTech}</p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.025em] text-text md:text-3xl">
               {heading}
             </h2>

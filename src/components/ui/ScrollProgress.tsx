@@ -14,7 +14,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-[2px] origin-left bg-accent"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-[2px] origin-left bg-accent rtl:origin-right"
     />
   );
 }

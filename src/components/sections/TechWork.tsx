@@ -5,13 +5,14 @@ import { useState } from "react";
 import { useSite } from "@/components/layout/SiteProvider";
 import { RevealText } from "@/components/ui/RevealText";
 import { Stage } from "@/components/ui/Stage";
-import { openSourceRepos } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { getLocalizedData, getLocalizedProjects, uiCopy } from "@/data/i18n";
 import { techFilters, type Project, type TechFilter } from "@/data/types";
 import { EXPO_OUT, snappySpring } from "@/lib/motion";
 
 function TechProjectCard({ project }: { project: Project }) {
-  const { project: route, play } = useSite();
+  const { project: route, play, lang, isRtl } = useSite();
+  const t = uiCopy[lang].techWork;
+  const arrow = isRtl ? "←" : "→";
   const openSpec = () => {
     play("open");
     route.open(project.slug);
@@ -30,17 +31,17 @@ function TechProjectCard({ project }: { project: Project }) {
     >
       {/* Visual area */}
       <div
-        data-cursor="INSPECT SPEC"
+        data-cursor={t.cursor}
         className={`relative overflow-clip bg-surface ${
           project.featured
-            ? "min-h-[24rem] lg:col-span-6 lg:min-h-[28rem] max-lg:border-b lg:border-r border-line"
+            ? "min-h-[24rem] lg:col-span-6 lg:min-h-[28rem] max-lg:border-b lg:border-e border-line"
             : "h-[clamp(16rem,23vw,20rem)] border-b border-line"
         }`}
       >
         <button
           type="button"
           onClick={openSpec}
-          aria-label={`Inspect ${project.title} technical spec`}
+          aria-label={`${t.inspectSpec}: ${project.title}`}
           className="absolute inset-0 block size-full"
         >
           <Stage media={project.media} />
@@ -48,7 +49,9 @@ function TechProjectCard({ project }: { project: Project }) {
       </div>
 
       {/* Spec column */}
-      <div className={`flex flex-1 flex-col justify-between p-6 sm:p-7 ${project.featured ? "lg:col-span-6 lg:p-9" : ""}`}>
+      <div
+        className={`flex flex-1 flex-col justify-between p-6 sm:p-7 ${project.featured ? "lg:col-span-6 lg:p-9" : ""}`}
+      >
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs text-accent">{project.technical.architecture}</span>
@@ -59,7 +62,7 @@ function TechProjectCard({ project }: { project: Project }) {
             <button
               type="button"
               onClick={openSpec}
-              className="text-left transition-colors hover:text-accent"
+              className="text-start transition-colors hover:text-accent"
             >
               {project.title}
             </button>
@@ -69,7 +72,7 @@ function TechProjectCard({ project }: { project: Project }) {
             {project.technical.summary}
           </p>
 
-          <ul className="mt-5 flex flex-wrap gap-1.5">
+          <ul dir="ltr" className="mt-5 flex flex-wrap gap-1.5 rtl:justify-end">
             {project.technical.stack.map((item) => (
               <li
                 key={item}
@@ -92,16 +95,15 @@ function TechProjectCard({ project }: { project: Project }) {
                 className="inline-flex min-h-9 items-center rounded-full border border-line px-3.5 font-mono text-xs text-text transition-colors hover:border-accent hover:text-accent"
               >
                 {link.label}
-                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
           </div>
           <button
             type="button"
             onClick={openSpec}
-            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-accent transition-transform group-hover:translate-x-0.5"
+            className="inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium text-accent transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
           >
-            Inspect spec →
+            {t.inspectSpec} {arrow}
           </button>
         </div>
       </div>
@@ -110,10 +112,14 @@ function TechProjectCard({ project }: { project: Project }) {
 }
 
 export function TechWork() {
-  const { play } = useSite();
+  const { play, lang, isRtl } = useSite();
   const [filter, setFilter] = useState<TechFilter>("All");
+  const t = uiCopy[lang].techWork;
+  const arrow = isRtl ? "←" : "→";
+  const localizedProjects = getLocalizedProjects(lang);
+  const { openSourceRepos } = getLocalizedData(lang);
 
-  const shown = projects.filter(
+  const shown = localizedProjects.filter(
     (project) => filter === "All" || project.technical.tags.includes(filter),
   );
 
@@ -121,16 +127,16 @@ export function TechWork() {
     <section id="work" className="shell pb-24 md:pb-32">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
-          <p className="meta">Engineering portfolio · Architecture &amp; shipping</p>
+          <p className="meta">{t.eyebrow}</p>
           <RevealText className="mt-3 font-display text-title leading-tight font-bold tracking-[-0.03em]">
-            Shipped systems &amp; engineering work
+            {t.title}
           </RevealText>
         </div>
 
         {/* Filter tabs */}
         <div
           role="group"
-          aria-label="Filter engineering projects"
+          aria-label={t.title}
           className="flex shrink-0 flex-wrap gap-1 rounded-2xl border border-line bg-surface p-1 sm:rounded-full"
         >
           {techFilters.map((name) => {
@@ -156,16 +162,12 @@ export function TechWork() {
                     className="absolute inset-0 rounded-full bg-accent"
                   />
                 )}
-                <span className="relative z-10">{name}</span>
+                <span className="relative z-10">{t.filterLabels[name]}</span>
               </button>
             );
           })}
         </div>
       </div>
-
-      <p role="status" className="sr-only">
-        {shown.length} engineering projects shown
-      </p>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-7">
         <AnimatePresence mode="popLayout">
@@ -175,13 +177,13 @@ export function TechWork() {
         </AnimatePresence>
       </div>
 
-      {/* More open-source & academic repos */}
+      {/* More open-source repos */}
       <div className="mt-16 md:mt-20">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
           <h3 className="font-display text-xl font-bold tracking-[-0.02em] md:text-2xl">
-            More open-source work
+            {t.moreTitle}
           </h3>
-          <p className="meta">Maat Stays commercial monorepo is private</p>
+          <p className="meta">{t.privateNote}</p>
         </div>
 
         <div className="divide-y divide-line border-b border-line">
@@ -195,7 +197,7 @@ export function TechWork() {
                 <p className="meta mt-0.5 text-xs">{repo.context}</p>
               </div>
               <p className="text-sm leading-relaxed text-muted md:col-span-5">{repo.description}</p>
-              <div className="flex flex-wrap gap-1.5 md:col-span-2">
+              <div dir="ltr" className="flex flex-wrap gap-1.5 md:col-span-2 rtl:md:justify-end">
                 {repo.stack.map((tech) => (
                   <span
                     key={tech}
@@ -205,7 +207,7 @@ export function TechWork() {
                   </span>
                 ))}
               </div>
-              <div className="md:col-span-2 md:text-right">
+              <div className="md:col-span-2 md:text-end">
                 {repo.href ? (
                   <a
                     href={repo.href}
@@ -213,7 +215,7 @@ export function TechWork() {
                     rel="noreferrer"
                     className="inline-flex min-h-9 items-center font-mono text-xs text-accent underline underline-offset-4 hover:text-text"
                   >
-                    GitHub →<span className="sr-only"> (opens in a new tab)</span>
+                    {t.github} {arrow}
                   </a>
                 ) : (
                   <span className="font-mono text-xs text-muted">{repo.note}</span>

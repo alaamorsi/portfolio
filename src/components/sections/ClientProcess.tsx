@@ -1,19 +1,24 @@
 "use client";
 
+import { useSite } from "@/components/layout/SiteProvider";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { RevealText } from "@/components/ui/RevealText";
-import { processSteps, profile, whyChooseMe } from "@/data/profile";
+import { getLocalizedData, uiCopy } from "@/data/i18n";
 import { asset } from "@/lib/asset";
 import { scrollToId } from "@/lib/scroll";
 
 export function ClientProcess() {
+  const { lang } = useSite();
+  const t = uiCopy[lang].clientProcess;
+  const { processSteps, profile, whyChooseMe } = getLocalizedData(lang);
+
   return (
     <section id="about" className="shell py-20 md:py-32">
       {/* 4-step workflow */}
       <div>
-        <p className="meta">Simple workflow · Zero guesswork</p>
+        <p className="meta">{t.workflowEyebrow}</p>
         <RevealText className="mt-3 max-w-3xl font-display text-title leading-tight font-bold tracking-[-0.03em]">
-          How we go from idea to the App Store
+          {t.workflowTitle}
         </RevealText>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -50,9 +55,9 @@ export function ClientProcess() {
         </MotionReveal>
 
         <div className="md:col-span-7 md:col-start-6">
-          <p className="meta">Why clients work with me</p>
+          <p className="meta">{t.whyEyebrow}</p>
           <RevealText className="mt-3 font-display text-title leading-tight font-bold tracking-[-0.03em]">
-            Direct, dependable, and focused on real results
+            {t.whyTitle}
           </RevealText>
           <p className="mt-4 max-w-xl text-lead leading-relaxed text-muted">{profile.clientBio}</p>
 
@@ -73,10 +78,10 @@ export function ClientProcess() {
               onClick={() => scrollToId("contact")}
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-fg shadow-sm transition-transform active:scale-95"
             >
-              Start a conversation
+              {t.cta}
               <span aria-hidden>↓</span>
             </button>
-            <span className="meta">Arabic (native) · English (intermediate)</span>
+            <span className="meta">{t.languages}</span>
           </div>
         </div>
       </div>

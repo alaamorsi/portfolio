@@ -10,8 +10,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { AudienceView } from "@/data/types";
+import type { AudienceView, Lang } from "@/data/types";
 import { useAudienceView } from "@/hooks/useAudienceView";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useProjectRoute } from "@/hooks/useProjectRoute";
 import { playTone } from "@/lib/sound";
@@ -26,6 +27,10 @@ type Site = {
   toggleSound: () => void;
   theme: Theme;
   toggleTheme: () => void;
+  lang: Lang;
+  isRtl: boolean;
+  setLang: (next: Lang) => void;
+  toggleLang: () => void;
   play: typeof playTone;
   view: AudienceView;
   setView: (next: AudienceView, opts?: { scrollTop?: boolean }) => void;
@@ -48,6 +53,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [restored, setRestored] = useState(false);
   const [sound, setSound] = useState(false);
   const { view, setView } = useAudienceView();
+  const { lang, isRtl, setLang } = useLanguage();
   const project = useProjectRoute();
   const motion = choice ?? !systemReduced;
   const theme: Theme = themeChoice ?? (systemDark ? "dark" : "light");
@@ -98,12 +104,20 @@ export function SiteProvider({ children }: { children: ReactNode }) {
         setThemeChoice(next);
         play("tick");
       },
+      lang,
+      isRtl,
+      setLang,
+      toggleLang: () => {
+        const next: Lang = lang === "ar" ? "en" : "ar";
+        setLang(next);
+        play("tick");
+      },
       play,
       view,
       setView,
       project,
     }),
-    [motion, sound, theme, play, view, setView, project],
+    [motion, sound, theme, lang, isRtl, setLang, play, view, setView, project],
   );
 
   return (

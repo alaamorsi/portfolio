@@ -57,7 +57,7 @@ function Desktops({ poster, preview }: Media) {
 export function Stage({ media }: { media: Media }) {
   const Layout = media.poster.shape === "phone" ? Phones : Desktops;
   return (
-    <div className="absolute inset-0 overflow-clip">
+    <div dir="ltr" className="absolute inset-0 overflow-clip">
       <Layout {...media} />
     </div>
   );

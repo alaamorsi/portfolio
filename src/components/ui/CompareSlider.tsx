@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useSite } from "@/components/layout/SiteProvider";
+import { uiCopy } from "@/data/i18n";
 import type { Shot } from "@/data/types";
 import { asset } from "@/lib/asset";
 
@@ -8,13 +10,14 @@ type Props = { before: Shot; after: Shot; labels: [string, string] };
 
 /** Drag, touch or use the arrow keys to wipe between two real screens. */
 export function CompareSlider({ before, after, labels }: Props) {
+  const { lang } = useSite();
   const [position, setPosition] = useState(50);
   const size =
     before.shape === "phone" ? { width: 390, height: 844 } : { width: 1280, height: 800 };
 
   return (
     <div
-      data-cursor="DRAG"
+      data-cursor={uiCopy[lang].caseStudy.dragCursor}
       dir="ltr"
       className={`relative mx-auto touch-pan-y overflow-clip rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] select-none focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-accent ${
         before.shape === "phone" ? "max-w-sm" : ""

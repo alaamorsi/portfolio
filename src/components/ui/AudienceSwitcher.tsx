@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useSite } from "@/components/layout/SiteProvider";
+import { uiCopy } from "@/data/i18n";
 import type { AudienceView } from "@/data/types";
 import { snappySpring } from "@/lib/motion";
 
@@ -12,11 +13,6 @@ type Props = {
   onSwitch?: (next: AudienceView) => void;
 };
 
-const options: { id: AudienceView; label: string; shortLabel: string }[] = [
-  { id: "client", label: "For Clients", shortLabel: "Clients" },
-  { id: "technical", label: "For Tech Teams", shortLabel: "Tech" },
-];
-
 /** Accessible spring-animated segmented toggle switching between Client and Technical lenses. */
 export function AudienceSwitcher({
   idPrefix,
@@ -24,7 +20,13 @@ export function AudienceSwitcher({
   scrollTopOnSwitch = true,
   onSwitch,
 }: Props) {
-  const { view, setView, play } = useSite();
+  const { view, setView, play, lang } = useSite();
+  const t = uiCopy[lang].nav;
+
+  const options: { id: AudienceView; label: string; shortLabel: string }[] = [
+    { id: "client", label: t.forClients, shortLabel: t.clientsShort },
+    { id: "technical", label: t.forTech, shortLabel: t.techShort },
+  ];
 
   const choose = (next: AudienceView) => {
     if (next === view) return;
@@ -36,7 +38,7 @@ export function AudienceSwitcher({
   return (
     <div
       role="tablist"
-      aria-label="Choose portfolio audience view"
+      aria-label={uiCopy[lang].hero.gatewayAria}
       className={`inline-flex items-center rounded-full border border-line bg-surface-2 p-1 shadow-[0_6px_20px_-14px_rgba(0,0,0,0.28)] ${compact ? "gap-0.5" : "gap-1"}`}
     >
       {options.map((opt) => {

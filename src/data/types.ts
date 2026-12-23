@@ -1,4 +1,5 @@
 export type AudienceView = "client" | "technical";
+export type Lang = "en" | "ar";
 
 export const techFilters = ["All", "Live", "React Native", "Flutter", "Real-Time", "Offline"] as const;
 export type TechFilter = (typeof techFilters)[number];
