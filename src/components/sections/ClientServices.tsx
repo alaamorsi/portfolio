@@ -34,8 +34,8 @@ export function ClientServices() {
 
         <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12">
           {/* Selector list */}
-          <div className="lg:col-span-5" role="tablist" aria-label={t.title}>
-            <ul className="border-t border-line">
+          <div className="lg:col-span-5">
+            <ul aria-label={t.title} className="border-t border-line">
               {clientServices.map((service, index) => {
                 const open = index === active;
                 return (
@@ -48,9 +48,8 @@ export function ClientServices() {
                   >
                     <button
                       type="button"
-                      role="tab"
-                      aria-selected={open}
-                      aria-controls={`client-service-panel-${index}`}
+                      aria-expanded={open}
+                      aria-controls={open ? `client-service-panel-${index}` : undefined}
                       onClick={() => select(index)}
                       onFocus={() => select(index)}
                       className="flex w-full items-baseline justify-between gap-4 py-5 text-start transition-colors"

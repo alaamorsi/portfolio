@@ -27,6 +27,7 @@ interface YTNamespace {
       events?: {
         onReady?: (event: { target: YTPlayer }) => void;
         onStateChange?: (event: { data: number; target: YTPlayer }) => void;
+        onAutoplayBlocked?: () => void;
         onError?: () => void;
       };
     },
@@ -89,13 +90,14 @@ function postYT(iframe: HTMLIFrameElement | null, func: string, args: unknown[] 
 
 /**
  * Hidden background Quran recitation player via YouTube IFrame API.
- * Defaults to paused; clicking the Audio toggle plays or pauses immediately.
+ * Nothing loads from YouTube until the first click on the Audio toggle; after that it plays or pauses immediately.
  */
 export function useQuranAudio() {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const playerRef = useRef<YTPlayer | null>(null);
   const wantedRef = useRef(false);
 
+  const [requested, setRequested] = useState(false);
   const [wanted, setWanted] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -130,6 +132,7 @@ export function useQuranAudio() {
   }, []);
 
   useEffect(() => {
+    if (!requested) return;
     let cancelled = false;
     let instance: YTPlayer | null = null;
 
@@ -162,6 +165,13 @@ export function useQuranAudio() {
                 event.target.playVideo();
               }
             },
+            // Some phones block sound that starts after loading. Show "off" again, so the next tap plays it.
+            onAutoplayBlocked: () => {
+              if (cancelled) return;
+              wantedRef.current = false;
+              setWanted(false);
+              setPlaying(false);
+            },
           },
         });
       })
@@ -176,7 +186,7 @@ export function useQuranAudio() {
         // ignore
       }
     };
-  }, [playAudible]);
+  }, [requested, playAudible]);
 
   const toggle = useCallback(() => {
     if (wantedRef.current) {
@@ -188,18 +198,19 @@ export function useQuranAudio() {
     }
 
     wantedRef.current = true;
+    setRequested(true);
     setWanted(true);
-    setPlaying(true);
     playAudible();
   }, [pauseAll, playAudible]);
 
   return useMemo(
     () => ({
       iframeRef,
+      requested,
       playing,
       wanted,
       toggle,
     }),
-    [playing, wanted, toggle],
+    [requested, playing, wanted, toggle],
   );
 }

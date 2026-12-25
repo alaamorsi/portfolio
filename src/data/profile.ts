@@ -53,7 +53,7 @@ export const clientServices: ClientService[] = [
       "Simple onboarding and reliable booking notifications",
     ],
     bestFor: "Travel stays, rentals, local services, and multi-sided marketplaces.",
-    proof: { label: "See Maat Stays live", slug: "maat-stays" },
+    proof: { label: "See the Maat Stays story", slug: "maat-stays" },
   },
   {
     number: "02",

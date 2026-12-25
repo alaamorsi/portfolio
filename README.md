@@ -19,7 +19,7 @@ npm run build      # writes the finished site to out/
 | :-- | :-- |
 | Text, projects and links | `src/data` |
 | Screenshots | `public/work` |
-| Photo | `public/portrait.webp` |
+| Photo | `public/portrait-circle.webp` (640 × 640, made from `portrait.png`) |
 | Showreel | `public/showreel.mp4`, the small silent `showreel-preview.mp4` and the poster, `showreel.webp` |
 | Colors, text sizes and entrances | `src/app/globals.css` |
 | Motion presets | `src/lib/motion.ts` |

@@ -12,7 +12,7 @@ type Props = {
   onClick?: () => void;
 };
 
-/** Circular PNG portrait with smooth up-and-down floating motion (respects reduced-motion setting). */
+/** Circular portrait with smooth up-and-down floating motion (respects reduced-motion setting). */
 export function FloatingPortrait({
   alt,
   size = "hero",
@@ -24,7 +24,7 @@ export function FloatingPortrait({
 
   const dimensions =
     size === "hero"
-      ? "size-44 sm:size-52 lg:size-64"
+      ? "size-22 max-sm:p-1 sm:size-52 lg:size-64"
       : "size-56 sm:size-64 md:size-72";
 
   const frame = (
@@ -43,7 +43,7 @@ export function FloatingPortrait({
         }`}
       >
         <img
-          src={asset("/portrait.png")}
+          src={asset("/portrait-circle.webp")}
           alt={alt}
           width={640}
           height={640}
@@ -53,7 +53,7 @@ export function FloatingPortrait({
         />
       </div>
       {caption && (
-        <span className="meta mt-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3.5 py-1 text-xs font-medium text-text transition-colors group-hover:border-accent group-hover:text-accent">
+        <span className="meta mt-4 inline-flex max-sm:hidden items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3.5 py-1 text-xs font-medium text-text transition-colors group-hover:border-accent group-hover:text-accent">
           {caption}
         </span>
       )}

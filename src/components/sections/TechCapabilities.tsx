@@ -30,8 +30,8 @@ export function TechCapabilities() {
         </RevealText>
 
         <div className="mt-12 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5" role="tablist" aria-label={t.title}>
-            <ul className="border-t border-line">
+          <div className="lg:col-span-5">
+            <ul aria-label={t.title} className="border-t border-line">
               {techCapabilities.map((item, index) => {
                 const open = index === active;
                 return (
@@ -44,9 +44,8 @@ export function TechCapabilities() {
                   >
                     <button
                       type="button"
-                      role="tab"
-                      aria-selected={open}
-                      aria-controls={`tech-cap-${index}`}
+                      aria-expanded={open}
+                      aria-controls={open ? `tech-cap-${index}` : undefined}
                       onClick={() => select(index)}
                       onFocus={() => select(index)}
                       className={`flex w-full items-center justify-between gap-4 py-5 text-start transition-colors ${

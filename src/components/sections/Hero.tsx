@@ -50,22 +50,23 @@ export function Hero() {
   };
 
   return (
-    <section id="top" className="shell pt-24 pb-16 md:pt-28 md:pb-24">
-      {/* First impression: Personal introduction + floating circular PNG portrait */}
-      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+    <section id="top" className="shell pt-24 pb-16 max-sm:pt-20 md:pt-28 md:pb-24">
+      {/* First impression: Personal introduction + floating circular portrait. On phones the portrait
+          sits beside the name, so the main button stays on the first screen. */}
+      <div className="grid items-center gap-10 max-sm:grid-cols-[auto_minmax(0,1fr)] max-sm:gap-4 lg:grid-cols-12 lg:gap-8">
         {/* Identity & Headline */}
-        <div className="lg:col-span-8">
+        <div className="max-sm:contents lg:col-span-8">
           <div className="rise flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <p className="font-display text-2xl font-extrabold tracking-[-0.025em] text-text sm:text-3xl">
               {profile.name}
             </p>
-            <span aria-hidden className="text-line">
+            <span aria-hidden className="text-line max-sm:hidden">
               ·
             </span>
             <p className="text-sm font-semibold text-accent sm:text-base">{profile.role}</p>
           </div>
 
-          <p className="rise meta mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <p className="rise meta mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 max-sm:col-span-2 max-sm:mt-0 max-sm:text-[0.75rem]">
             <span>{copy.eyebrow}</span>
             <span aria-hidden className="text-line">
               /
@@ -73,7 +74,7 @@ export function Hero() {
             <span className="text-text/75">{t.nowAt}</span>
           </p>
 
-          <div className="mt-5 md:mt-6">
+          <div className="mt-5 max-sm:col-span-2 max-sm:mt-0 md:mt-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${lang}-${view}`}
@@ -82,13 +83,13 @@ export function Hero() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.4, ease: EXPO_OUT }}
               >
-                <h1 className="font-display text-kinetic leading-[0.97] font-extrabold tracking-[-0.035em] text-balance max-w-[16ch]">
+                <h1 className="font-display text-kinetic leading-[0.97] font-extrabold tracking-[-0.035em] text-balance max-w-[16ch] max-sm:text-[min(10vw,2.5rem)] rtl:max-sm:max-w-none rtl:max-sm:text-[min(9vw,2.5rem)]">
                   {copy.headline}
                 </h1>
-                <p className="mt-6 max-w-2xl text-lead leading-relaxed text-muted text-pretty">
+                <p className="mt-6 max-w-2xl text-lead leading-relaxed text-muted text-pretty max-sm:mt-4">
                   {copy.sub}
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-wrap items-center gap-3 max-sm:mt-5">
                   <Magnetic>
                     <button
                       type="button"
@@ -133,7 +134,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Floating circular PNG portrait (clicks scroll smoothly to #about) */}
+        {/* Floating circular portrait (clicks scroll smoothly to #about) */}
         <div className="rise order-first flex justify-center lg:order-last lg:col-span-4 lg:justify-end">
           <FloatingPortrait
             alt={profile.name}

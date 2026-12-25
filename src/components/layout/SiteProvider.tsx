@@ -118,16 +118,18 @@ export function SiteProvider({ children }: { children: ReactNode }) {
 
   return (
     <SiteContext.Provider value={value}>
-      {/* Immediately mounted off-screen YouTube audio player for fast pre-buffered playback */}
-      <iframe
-        ref={audio.iframeRef}
-        src={QURAN_EMBED_URL}
-        title="Quran recitation audio"
-        allow="autoplay; encrypted-media"
-        tabIndex={-1}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 -left-[9999px] size-px border-0 opacity-0"
-      />
+      {/* Off-screen YouTube audio player, added on the first Audio click so other visitors never download it */}
+      {audio.requested && (
+        <iframe
+          ref={audio.iframeRef}
+          src={QURAN_EMBED_URL}
+          title="Quran recitation audio"
+          allow="autoplay; encrypted-media"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="pointer-events-none fixed top-0 -left-[9999px] size-px border-0 opacity-0"
+        />
+      )}
       {/* Framer reads this once, as each element mounts, so a saved choice remounts the page. */}
       <MotionConfig
         key={String(restored)}

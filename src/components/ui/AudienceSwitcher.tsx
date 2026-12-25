@@ -52,7 +52,9 @@ export function AudienceSwitcher({
             aria-selected={active}
             onClick={() => choose(opt.id)}
             className={`relative rounded-full font-medium transition-colors whitespace-nowrap ${
-              compact ? "min-h-9 px-3.5 text-xs" : "min-h-9 px-4 text-sm"
+              compact
+                ? "min-h-9 px-[clamp(0.625rem,3vw,0.875rem)] text-[clamp(0.75rem,3.6vw,0.875rem)]"
+                : "min-h-9 px-4 text-sm"
             } ${active ? "text-accent-fg" : "text-muted hover:text-text"}`}
           >
             {active && (

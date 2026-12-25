@@ -35,7 +35,11 @@ function AudioToggle({
       <span
         aria-hidden
         className={`size-1.5 rounded-full transition-colors ${
-          playing ? "bg-accent" : active ? "bg-accent/70" : "bg-line"
+          playing
+            ? "bg-accent"
+            : active
+              ? "animate-pulse bg-accent motion-off:animate-none motion-off:opacity-60"
+              : "bg-line"
         }`}
       />
       <svg
@@ -223,7 +227,7 @@ export function Nav() {
 
           {/* End: Contextual links + language, theme, sound, motion toggles */}
           <div className="flex items-center justify-self-end gap-2">
-            <nav aria-label={t.work} className="hidden items-center xl:flex">
+            <nav aria-label={t.sections} className="hidden items-center xl:flex">
               {sectionLinks.map(({ id, label }) => (
                 <a
                   key={id}
@@ -270,43 +274,30 @@ export function Nav() {
         </div>
       </header>
 
-      {/* Mobile floating dock: Audience Switcher + quick jump buttons */}
+      {/* Floating dock until the header has room for the links (xl). From lg the header already shows the switcher. */}
       <nav
-        aria-label={t.work}
-        className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-glass p-1.5 shadow-[var(--shadow-card)] backdrop-blur-md lg:hidden"
+        aria-label={t.sections}
+        className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-glass p-1.5 shadow-[var(--shadow-card)] backdrop-blur-md xl:hidden"
       >
-        <AudienceSwitcher idPrefix="dock" compact />
-        <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />
-        <a
-          href="#work"
-          onClick={(event) => {
-            event.preventDefault();
-            scrollToId("work");
-          }}
-          className="flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
-        >
-          {t.work}
-        </a>
-        <a
-          href="#about"
-          onClick={(event) => {
-            event.preventDefault();
-            scrollToId("about");
-          }}
-          className="flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
-        >
-          {t.about}
-        </a>
-        <a
-          href="#contact"
-          onClick={(event) => {
-            event.preventDefault();
-            scrollToId("contact");
-          }}
-          className="flex min-h-9 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-text transition-colors hover:bg-surface"
-        >
-          {t.contact}
-        </a>
+        <div className="flex items-center gap-1 lg:hidden">
+          <AudienceSwitcher idPrefix="dock" compact />
+          <span aria-hidden className="mx-0.5 h-5 w-px bg-line" />
+        </div>
+        {sectionLinks.map(({ id, label }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            onClick={(event) => {
+              event.preventDefault();
+              scrollToId(id);
+            }}
+            className={`${
+              id === "services" || id === "stack" ? "hidden lg:flex" : "flex"
+            } min-h-9 items-center rounded-full px-[clamp(0.375rem,1.9vw,0.625rem)] text-[clamp(0.75rem,3.6vw,0.875rem)] font-medium whitespace-nowrap text-text transition-colors hover:bg-surface lg:px-4`}
+          >
+            {label}
+          </a>
+        ))}
       </nav>
     </>
   );

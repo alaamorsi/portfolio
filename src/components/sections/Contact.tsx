@@ -17,7 +17,7 @@ export function Contact() {
 
   return (
     <footer id="contact" className="border-t border-line bg-canvas">
-      <div className="shell pt-20 pb-28 md:pt-28 lg:pb-12">
+      <div className="shell pt-20 pb-28 md:pt-28 xl:pb-12">
         <p className="meta">{isClient ? t.clientEyebrow : t.techEyebrow}</p>
         <RevealText className="mt-3 font-display text-kinetic leading-[0.98] font-extrabold tracking-[-0.04em] text-text max-w-[14ch]">
           {isClient ? t.clientHeading : t.techHeading}

@@ -8,7 +8,7 @@ html[data-theme="light"] {
   --line: #dbd3c5;
   --text: #161513;
   --muted: #5a544b;
-  --accent: #d94814;
+  --accent: #b8390c;
   --accent-fg: #ffffff;
   --live: #15803d;
   --glass: rgba(246, 243, 236, 0.86);
@@ -107,6 +107,12 @@ html[lang="ar"] .font-display {
 
 html[lang="ar"] .meta {
   font-family: var(--font-arabic), var(--font-mono), sans-serif;
+  letter-spacing: 0;
+}
+
+/* Code labels keep JetBrains Mono for Latin text and use Cairo, not the device's own font, for Arabic. */
+html[lang="ar"] .font-mono {
+  font-family: "JetBrains Mono", var(--font-arabic), monospace;
   letter-spacing: 0;
 }
 

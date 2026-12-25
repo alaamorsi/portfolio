@@ -28,6 +28,7 @@ export const uiCopy = {
   en: {
     nav: {
       backToTop: "Back to top",
+      sections: "Page sections",
       forClients: "For Clients",
       forTech: "For Tech Teams",
       clientsShort: "Clients",
@@ -83,7 +84,7 @@ export const uiCopy = {
       switchView: "Switch view",
     },
     showreel: {
-      leftMeta: "30-second product reel · Maat Stays & mobile craft",
+      leftMeta: "19-second product reel · Maat Stays & mobile craft",
       rightMeta: "Click to watch with sound",
       playReel: "Play reel",
       cursor: "PLAY REEL",
@@ -210,6 +211,7 @@ export const uiCopy = {
   ar: {
     nav: {
       backToTop: "العودة للأعلى",
+      sections: "أقسام الصفحة",
       forClients: "للعملاء",
       forTech: "للفرق التقنية",
       clientsShort: "عملاء",
@@ -265,7 +267,7 @@ export const uiCopy = {
       switchView: "انتقل للقسم",
     },
     showreel: {
-      leftMeta: "عرض سريع 30 ثانية · Maat Stays وتجربة الموبايل",
+      leftMeta: "عرض سريع 19 ثانية · Maat Stays وتجربة الموبايل",
       rightMeta: "اضغط للمشاهدة بالصوت",
       playReel: "تشغيل العرض",
       cursor: "شاهد العرض",
