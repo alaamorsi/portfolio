@@ -67,6 +67,17 @@ export function Contact() {
             </button>
           </div>
         </div>
+        <p className="mt-4 text-xs text-balance text-muted">
+          {t.recitation}{" "}
+          <a
+            href="https://www.mp3quran.net"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            mp3quran.net
+          </a>
+        </p>
       </div>
     </footer>
   );

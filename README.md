@@ -21,6 +21,7 @@ npm run build      # writes the finished site to out/
 | Screenshots | `public/work` |
 | Photo | `public/portrait-circle.webp` (640 × 640, made from `portrait.png`) |
 | Showreel | `public/showreel.mp4`, the small silent `showreel-preview.mp4` and the poster, `showreel.webp` |
+| Quran recitation | the link in `src/hooks/useQuranAudio.ts`, streamed from mp3quran.net |
 | Colors, text sizes and entrances | `src/app/globals.css` |
 | Motion presets | `src/lib/motion.ts` |
 

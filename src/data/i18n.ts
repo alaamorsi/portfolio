@@ -206,6 +206,7 @@ export const uiCopy = {
       copyFail: "Select it to copy",
       downloadCv: "Download CV",
       backToTop: "Back to top",
+      recitation: "Quran recitation: Sheikh Mohamed Siddiq El-Minshawi, from",
     },
   },
   ar: {
@@ -389,6 +390,7 @@ export const uiCopy = {
       copyFail: "حدده للنسخ",
       downloadCv: "تحميل السيرة الذاتية",
       backToTop: "العودة للأعلى",
+      recitation: "تلاوة القرآن: الشيخ محمد صديق المنشاوي، من",
     },
   },
 } as const;
